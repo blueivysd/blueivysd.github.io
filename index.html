@@ -1,881 +1,781 @@
 <!DOCTYPE html>
 <html lang="en">
-<style>
-  .hero-image {
-      width: 100vw;      /* Full width of the screen */
-      height: 200px;     /* Height - make taller or shorter */
-      object-fit: cover; /* centering */
-      display: block;
-  }
-</style> 
-
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Blue Ivy Speech & Debate
-    <link rel="icon" href="images/logo.png">
-</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-:root {
-  --ice: #D1F2FF;
-  --navy: #21407A;
-  --slate: #4E6B8A;
-  --mist: #82A0B1;
-  --white: #FFFFFF;
-  --off-white: #F4FAFD;
-  --text-dark: #1a2e4a;
-  --text-mid: #3a5068;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--navy); overflow-x: hidden; }
-.form-button {
-  display: inline-block;
-  background-color: var(--navy);
-  color: var(--white) !important;
-  padding: 10px 24px;
-  text-decoration: none !important;
-  border-radius: 50px;       /* Gives it clean, rounded pill edges */
-  font-weight: bold;
-  margin-top: 15px;
-  text-align: center;
-  transition: opacity 0.2s ease;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.form-button:hover {
-  opacity: 0.9;              /* Darkens slightly on hover */
-}
+  <!-- ===== SEO ===== -->
+  <title>Blue Ivy Speech &amp; Debate | Free Debate Workshops &amp; Suits for Students</title>
+  <meta name="description" content="Blue Ivy Speech and Debate is a student-led nonprofit offering free speech and debate workshops, monthly philosophy lectures with Eastside Philosophy, and free suits and blazers for under-resourced debaters.">
+  <link rel="canonical" href="https://blueivysd.github.io/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#21407A">
 
-/* PAGES */
-.page { display: none; min-height: 100vh; padding-top: 72px; }
-.page.active { display: block; }
+  <!-- Social sharing previews (Instagram/iMessage/LinkedIn/Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blue Ivy Speech &amp; Debate">
+  <meta property="og:title" content="Blue Ivy Speech &amp; Debate">
+  <meta property="og:description" content="Free speech and debate workshops for 250+ students, and free suits and blazers for under-resourced debaters.">
+  <meta property="og:url" content="https://blueivysd.github.io/">
+  <meta property="og:image" content="https://blueivysd.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blue Ivy Speech &amp; Debate">
+  <meta name="twitter:description" content="Free speech and debate workshops and free suits for student debaters.">
+  <meta name="twitter:image" content="https://blueivysd.github.io/images/og-image.jpg">
 
-/* NAV */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  background: rgba(33,64,122,0.97);
-  backdrop-filter: blur(12px);
-  height: 72px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 5%;
-  box-shadow: 0 2px 28px rgba(33,64,122,0.22);
-}
+  <!-- Paste your Google Search Console verification tag here (Step 2 of the guide) -->
+  <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
 
-.nav-logo-area {
-  display: flex; align-items: center; gap: 0.8rem;
-}
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-.nav-logo-img {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
+  <!-- Tells Google exactly who you are (can power the info panel in search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Blue Ivy Speech & Debate",
+    "alternateName": ["Blue Ivy Speech and Debate", "BISD", "Blue Ivy SD"],
+    "url": "https://blueivysd.github.io/",
+    "logo": "https://blueivysd.github.io/images/logo.png",
+    "description": "A student-led nonprofit expanding access to speech and debate through free workshops, camps and monthly philosophy lectures, and collecting free suits and blazers for under-resourced students.",
+    "foundingDate": "2022",
+    "email": "blueivy.sd@gmail.com",
+    "areaServed": "United States",
+    "sameAs": [
+      "https://instagram.com/blueivysd",
+      "https://www.youtube.com/@blueivysd"
+    ]
+  }
+  </script>
 
-.nav-logo-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 
-.nav-logo-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--ice);
-  letter-spacing: 0.01em;
-  line-height: 1.15;
-  cursor: pointer;
-}
-.nav-logo-text span { font-style: italic; color: #a8d8f0; font-weight: 400; }
+  <style>
+    :root {
+      --ice: #D1F2FF;
+      --ice-soft: #A8D8F0;
+      --navy: #21407A;
+      --navy-deep: #182F5C;
+      --slate: #4E6B8A;
+      --mist: #82A0B1;
+      --tile-1: #9DB8D2;
+      --tile-2: #3E5880;
+      --tile-3: #627FA0;
+      --white: #FFFFFF;
+      --off-white: #F4FAFD;
+      --text-dark: #1A2E4A;
+      --text-mid: #3A5068;
+      --radius: 16px;
+      --shadow: 0 10px 36px rgba(33, 64, 122, 0.12);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --max: 1120px;
+    }
 
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links button {
-  background: none; border: none; cursor: pointer;
-  color: rgba(209,242,255,0.72);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.3rem 0;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-}
-.nav-links button:hover,
-.nav-links button.active { color: var(--ice); border-bottom-color: var(--mist); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: var(--sans); background: var(--off-white); color: var(--text-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ice); color: var(--navy); padding: 8px 14px; border-radius: 8px; z-index: 999; }
+    .skip:focus { left: 8px; }
+    :focus-visible { outline: 3px solid var(--ice-soft); outline-offset: 3px; }
 
-/* ══ HOME ══ */
-.hero-banner {
-  width: 100%; 
-  height: 200px;
-  background: var(--navy);
-  position: relative; 
-  overflow: hidden;
-  display: flex; 
-  align-items: stretch; 
-  justify-content: center;
-}
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .9rem 1.6rem; border-radius: 999px; border: 2px solid transparent;
+      font: 600 .9rem/1 var(--sans); letter-spacing: .04em; text-decoration: none; cursor: pointer;
+      transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: var(--ice); color: var(--navy); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+    .btn-light:hover { background: var(--white); }
+    .btn-outline { border-color: rgba(209,242,255,.6); color: var(--ice); }
+    .btn-outline:hover { background: rgba(209,242,255,.12); border-color: var(--ice); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-deep); }
+    .btn-small { padding: .6rem 1.1rem; font-size: .78rem; }
 
-.hero-banner-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(33,64,122,0.3), rgba(33,64,122,0.58));
-}
-.hero-banner img.hero-img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
-}
-.hero-banner input[type="file"] {
-  position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 4;
-}
-.hero-placeholder {
-  position: relative; z-index: 3;
-  text-align: center; color: rgba(209,242,255,0.5);
-  pointer-events: none;
-}
-.hero-placeholder-line {
-  width: 52px; height: 1.5px;
-  background: rgba(209,242,255,0.3);
-  margin: 0.7rem auto;
-}
-.hero-placeholder p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem; letter-spacing: 0.12em;
-}
-.hero-banner-label {
-  position: absolute; bottom: 1.2rem; right: 1.5rem; z-index: 5;
-  background: rgba(33,64,122,0.65);
-  color: rgba(209,242,255,0.65);
-  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.28rem 0.75rem; border-radius: 20px;
-  pointer-events: none;
-}
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(33,64,122,.97); backdrop-filter: blur(10px);
+      box-shadow: 0 2px 24px rgba(24,47,92,.25);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ice); }
+    .brand img { width: 44px; height: 44px; border-radius: 50%; }
+    .brand-text { font: 600 1.3rem/1.1 var(--serif); }
+    .brand-text em { font-weight: 500; color: var(--ice-soft); }
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
+    .nav-links a:not(.btn) {
+      color: rgba(209,242,255,.78); text-decoration: none;
+      font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+      padding: .3rem 0; border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--ice); border-bottom-color: var(--mist); }
+    .menu-toggle { display: none; background: none; border: 0; color: var(--ice); cursor: pointer; padding: 8px; }
+    .menu-toggle svg { width: 28px; height: 28px; }
 
-.home-content { padding: 72px 9% 90px; max-width: 1160px; margin: 0 auto; }
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: var(--ice);
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(209,242,255,.16), transparent 55%),
+        linear-gradient(160deg, var(--navy) 0%, #2D5491 60%, var(--slate) 100%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; padding: 96px 24px 110px; }
+    .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--slate); margin-bottom: .6rem; }
+    .hero .eyebrow { color: var(--ice-soft); }
+    .hero h1 { font: 600 clamp(2.6rem, 6vw, 4.4rem)/1.04 var(--serif); color: var(--white); margin-bottom: 1.4rem; }
+    .hero h1 em { font-weight: 500; color: var(--ice-soft); }
+    .hero-lead { font-size: clamp(1.02rem, 1.6vw, 1.18rem); font-weight: 300; color: rgba(209,242,255,.92); max-width: 560px; margin-bottom: 2.2rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-art { position: relative; justify-self: center; width: min(360px, 80%); aspect-ratio: 1; }
+    .hero-art::before {
+      content: ""; position: absolute; inset: -10%;
+      border-radius: 50%; border: 1.5px solid rgba(209,242,255,.25);
+    }
+    .hero-art img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 24px 60px rgba(10,25,55,.4); }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); height: 14px; }
+    .tiles span:nth-child(1) { background: var(--tile-1); }
+    .tiles span:nth-child(2) { background: var(--tile-2); }
+    .tiles span:nth-child(3) { background: var(--tile-3); }
+    .tiles span:nth-child(4) { background: var(--navy); }
 
-.home-org-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-  font-weight: 600; color: var(--navy); line-height: 1.1;
-  animation: fadeUp 0.8s ease both;
-}
-.home-org-name em { font-style: italic; color: var(--slate); }
+    /* ---------- Sections ---------- */
+    section { padding: 92px 0; }
+    .section-title { font: 600 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); color: var(--navy); margin-bottom: .6rem; }
+    .section-title em { color: var(--slate); font-weight: 500; }
+    .rule { width: 56px; height: 2px; background: linear-gradient(90deg, var(--slate), var(--mist)); margin: 1.2rem 0 1.6rem; }
+    .section-intro { max-width: 680px; color: var(--text-mid); font-weight: 300; font-size: 1.05rem; }
 
-.home-rule {
-  width: 60px; height: 2px;
-  background: linear-gradient(90deg, var(--slate), var(--mist));
-  margin: 1.8rem 0;
-  animation: fadeUp 0.9s 0.1s ease both;
-}
+    /* ---------- Impact ---------- */
+    .impact { background: var(--white); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+    .stat {
+      background: linear-gradient(150deg, #F6FBFF, #EAF4FB);
+      border: 1px solid rgba(130,160,177,.25); border-top: 3px solid var(--navy);
+      border-radius: var(--radius); padding: 1.8rem 1.5rem;
+    }
+    .stat-num { font: 700 clamp(2.4rem, 4vw, 3.2rem)/1 var(--serif); color: var(--navy); margin-bottom: .5rem; }
+    .stat-label { font-weight: 600; color: var(--text-dark); margin-bottom: .35rem; }
+    .stat p { font-size: .9rem; color: var(--text-mid); font-weight: 300; }
 
-.home-section-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.75rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 0.9rem;
-}
+    /* ---------- Programs ---------- */
+    .program-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: 3rem; }
+    .program {
+      position: relative; background: var(--white); border-radius: 20px; padding: 2.4rem;
+      border: 1px solid rgba(130,160,177,.22); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .program::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--navy), var(--mist)); }
+    .tag { align-self: flex-start; background: var(--navy); color: var(--ice); font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: .32rem .8rem; border-radius: 999px; margin-bottom: 1rem; }
+    .program h3 { font: 600 1.75rem/1.15 var(--serif); color: var(--navy); margin-bottom: .8rem; }
+    .program > p { color: var(--text-mid); font-weight: 300; margin-bottom: 1.2rem; }
+    .checklist { list-style: none; display: grid; gap: .6rem; margin-bottom: 1.8rem; }
+    .checklist li { position: relative; padding-left: 1.7rem; color: var(--text-mid); font-size: .95rem; }
+    .checklist li::before {
+      content: ""; position: absolute; left: 0; top: .42em; width: 1rem; height: 1rem; border-radius: 50%;
+      background: var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2321407A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+    }
+    .partners { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.8rem; }
+    .partner-chip { background: var(--off-white); border: 1px solid rgba(130,160,177,.35); color: var(--navy); font-size: .82rem; font-weight: 500; padding: .45rem .9rem; border-radius: 999px; }
+    .program .btn { margin-top: auto; align-self: flex-start; }
 
-.home-body {
-  color: var(--text-mid); font-size: 1rem;
-  line-height: 1.84; font-weight: 300;
-  max-width: 680px; margin-bottom: 3rem;
-  animation: fadeUp 1s 0.15s ease both;
-}
+    .program-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .next-up { display: flex; align-items: center; gap: .6rem; background: var(--ice); color: var(--navy); border-radius: 12px; padding: .75rem 1rem; font-size: .9rem; font-weight: 600; margin-bottom: 1.4rem; }
+    .next-up::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); flex-shrink: 0; }
 
-.impact-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.75rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 1.4rem;
-}
+    /* ---------- Image slots ----------
+       An empty .slot shows a soft colour block with its data-label.
+       Put an <img> inside it and the photo fills the block instead. */
+    .slot {
+      position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 3;
+      background: linear-gradient(150deg, var(--tile-1), var(--tile-3));
+      display: grid; place-items: center;
+    }
+    .slot::after {
+      content: attr(data-label); color: var(--white); font: italic 500 1.15rem var(--serif);
+      opacity: .9; padding: 0 1rem; text-align: center;
+    }
+    .slot:has(img)::after { content: none; }
+    .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .program .slot { margin: -2.4rem -2.4rem 1.6rem; border-radius: 0; aspect-ratio: 16 / 7; }
+    .gallery { background: var(--white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+    .gallery-grid .slot:nth-child(2) { background: linear-gradient(150deg, var(--tile-2), var(--navy)); }
+    .gallery-grid .slot:nth-child(3) { background: linear-gradient(150deg, var(--tile-3), var(--slate)); }
+    .gallery-grid .slot:nth-child(4) { background: linear-gradient(150deg, var(--navy), var(--navy-deep)); }
+    .gallery-grid .slot:nth-child(5) { background: linear-gradient(150deg, var(--slate), var(--tile-1)); }
+    .gallery-grid .slot:nth-child(6) { background: linear-gradient(150deg, var(--tile-1), var(--tile-2)); }
+    .gallery-grid .slot:nth-child(7) { background: linear-gradient(150deg, var(--navy-deep), var(--tile-3)); }
+    .gallery-grid .slot:nth-child(8) { background: linear-gradient(150deg, var(--tile-2), var(--tile-1)); }
 
-.impact-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; animation: fadeUp 1s 0.25s ease both; }
-.impact-list li {
-  padding: 1.2rem 1.6rem;
-  background: linear-gradient(135deg, rgba(209,242,255,0.38), rgba(130,160,177,0.1));
-  border: 1px solid rgba(130,160,177,0.2);
-  border-left: 3px solid var(--slate);
-  border-radius: 10px;
-  max-width: 640px;
-  color: var(--text-mid); font-size: 0.96rem;
-  line-height: 1.65; font-weight: 300;
-  transition: background 0.25s, transform 0.25s;
-}
-.impact-list li:hover { background: rgba(209,242,255,0.55); transform: translateX(4px); }
+    /* ---------- Team ---------- */
+    .team { background: var(--off-white); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 3rem; }
+    .member { background: linear-gradient(150deg, #F8FCFF, #EDF5FB); border: 1px solid rgba(130,160,177,.22); border-radius: 20px; padding: 2rem; }
+    .member img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--mist); margin-bottom: 1.1rem; }
+    .member h3 { font: 600 1.4rem/1.2 var(--serif); color: var(--navy); }
+    .role { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin: .3rem 0 .9rem; }
+    .member p { font-size: .92rem; color: var(--text-mid); font-weight: 300; }
+    .join-banner {
+      margin-top: 2.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      background: linear-gradient(120deg, var(--navy), var(--slate)); color: var(--ice);
+      border-radius: 18px; padding: 1.8rem 2.2rem;
+    }
+    .join-banner strong { font: italic 600 1.4rem/1.2 var(--serif); display: block; }
+    .join-banner span { font-weight: 300; font-size: .95rem; opacity: .9; }
 
-/* ══ SECTION SHELL ══ */
-.section-shell { padding: 82px 9%; max-width: 1160px; margin: 0 auto; }
+    /* ---------- Contact ---------- */
+    .contact { background: linear-gradient(160deg, var(--navy) 0%, #2D5491 55%, var(--slate) 100%); color: var(--ice); }
+    .contact .section-title { color: var(--white); }
+    .contact .eyebrow { color: var(--ice-soft); }
+    .contact .rule { background: linear-gradient(90deg, var(--ice-soft), transparent); }
+    .contact .section-intro { color: rgba(209,242,255,.88); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .who { list-style: none; display: grid; gap: 1rem; margin-bottom: 2.4rem; }
+    .who li { background: rgba(255,255,255,.06); border: 1px solid rgba(209,242,255,.16); border-radius: 12px; padding: 1rem 1.2rem; }
+    .who strong { display: block; color: var(--white); font-weight: 600; margin-bottom: .15rem; }
+    .who span { font-size: .9rem; font-weight: 300; color: rgba(209,242,255,.85); }
+    .direct a { color: var(--ice); }
+    .direct p { margin-bottom: .4rem; font-weight: 300; }
+    .direct .label { font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-soft); margin-top: 1rem; }
 
-.section-eyebrow {
-  font-size: 0.7rem; letter-spacing: 0.24em;
-  text-transform: uppercase; color: var(--slate);
-  font-weight: 600; margin-bottom: 0.45rem;
-}
+    form { background: rgba(255,255,255,.07); border: 1px solid rgba(209,242,255,.18); border-radius: 20px; padding: 2.4rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { margin-bottom: 1.1rem; }
+    label, legend { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ice-soft); margin-bottom: .45rem; }
+    .opt { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .7; }
+    input, select, textarea {
+      width: 100%; background: rgba(255,255,255,.09); border: 1px solid rgba(209,242,255,.25); border-radius: 10px;
+      padding: .85rem 1rem; color: var(--white); font: 400 .95rem var(--sans); transition: border-color .2s, background .2s;
+    }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D1F2FF' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 12px; padding-right: 2.5rem; }
+    select option { color: var(--text-dark); }
+    input::placeholder, textarea::placeholder { color: rgba(209,242,255,.45); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ice); background: rgba(255,255,255,.14); }
+    textarea { min-height: 130px; resize: vertical; }
+    fieldset { border: 0; margin-bottom: 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chips label { margin: 0; }
+    .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chips span {
+      display: inline-block; cursor: pointer; padding: .5rem .95rem; border-radius: 999px;
+      border: 1px solid rgba(209,242,255,.35); color: var(--ice); font-size: .82rem; font-weight: 500;
+      letter-spacing: 0; text-transform: none; transition: background .2s, color .2s;
+    }
+    .chips input:checked + span { background: var(--ice); color: var(--navy); border-color: var(--ice); }
+    .chips input:focus-visible + span { outline: 3px solid var(--ice-soft); outline-offset: 2px; }
+    .hp { position: absolute; left: -5000px; }
+    form .btn { width: 100%; margin-top: .4rem; }
+    .form-status { margin-top: 1rem; font-size: .92rem; min-height: 1.4em; }
+    .form-status.ok { color: #C9F7D8; }
+    .form-status.err { color: #FFD3D3; }
 
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  font-weight: 600; color: var(--navy);
-  line-height: 1.1; margin-bottom: 0.5rem;
-}
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy-deep); color: rgba(209,242,255,.7); padding: 2.4rem 0; font-size: .85rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+    .foot nav { display: flex; gap: 1.2rem; }
+    .foot a { color: var(--ice); text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+    .foot em { font-family: var(--serif); font-size: 1.05rem; color: var(--ice-soft); }
 
-.section-rule {
-  width: 52px; height: 2px;
-  background: linear-gradient(90deg, var(--slate), var(--mist));
-  margin-bottom: 2.6rem;
-}
+    /* ---------- Motion ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn:hover { transform: none; }
+    }
 
-/* ══ PROGRAMS ══ */
-#page-programs { background: var(--white); }
-
-.programs-body {
-  max-width: 720px; color: var(--text-mid);
-  font-size: 1rem; line-height: 1.84; font-weight: 300;
-  margin-bottom: 3rem;
-}
-
-.upcoming-label {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.65rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 1.5rem;
-}
-
-.upcoming-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.6rem;
-}
-
-.upcoming-card {
-  border: 1.5px solid rgba(130,160,177,0.25);
-  border-top: 3px solid var(--navy);
-  border-radius: 16px;
-  padding: 2rem;
-  background: linear-gradient(145deg, #f6fbff, #eaf4fb);
-  transition: box-shadow 0.3s, transform 0.3s;
-}
-.upcoming-card:hover { box-shadow: 0 10px 36px rgba(78,107,138,0.14); transform: translateY(-4px); }
-
-.uc-tag {
-  display: inline-block;
-  background: var(--navy); color: var(--ice);
-  font-size: 0.63rem; letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0.27rem 0.72rem; border-radius: 20px;
-  margin-bottom: 0.85rem; font-weight: 600;
-}
-
-.uc-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.28rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 0.55rem;
-}
-
-.uc-dates {
-  color: var(--text-mid); font-size: 0.9rem;
-  line-height: 1.72; font-weight: 300;
-}
-
-/* ══ ARCHIVES ══ */
-#page-archives { background: var(--off-white); }
-
-.archives-intro {
-  max-width: 680px; color: var(--text-mid);
-  font-size: 1rem; line-height: 1.84; font-weight: 300;
-  margin-bottom: 3.5rem;
-}
-
-.gallery-block { margin-bottom: 4rem; }
-
-.gallery-year {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.65rem; font-weight: 600;
-  color: var(--navy); margin-bottom: 1.2rem;
-  display: flex; align-items: center; gap: 1.2rem;
-}
-.gallery-year::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, var(--mist), transparent);
-}
-
-.gallery-scroll-wrapper {
-  overflow-x: auto; padding-bottom: 14px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin; scrollbar-color: var(--mist) var(--ice);
-}
-.gallery-scroll-wrapper::-webkit-scrollbar { height: 5px; }
-.gallery-scroll-wrapper::-webkit-scrollbar-track { background: var(--ice); border-radius: 10px; }
-.gallery-scroll-wrapper::-webkit-scrollbar-thumb { background: var(--mist); border-radius: 10px; }
-
-.gallery-track { display: flex; gap: 1.2rem; width: max-content; padding: 4px 2px; }
-
-.gallery-slot {
-  width: 265px; height: 188px; border-radius: 14px;
-  border: 1.5px dashed var(--mist);
-  background: linear-gradient(135deg, rgba(209,242,255,0.32), rgba(130,160,177,0.1));
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 0.5rem; color: var(--slate);
-  font-size: 0.8rem; font-weight: 500;
-  letter-spacing: 0.04em; cursor: pointer;
-  transition: background 0.25s, border-color 0.25s, transform 0.25s;
-  position: relative; overflow: hidden; flex-shrink: 0;
-}
-.gallery-slot:hover { background: rgba(209,242,255,0.55); border-color: var(--slate); transform: scale(1.02); }
-.gallery-slot input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.gallery-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-
-.slot-cross {
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--mist);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem; color: var(--mist); line-height: 1;
-  pointer-events: none;
-}
-
-.gallery-add {
-  width: 265px; height: 188px; border-radius: 14px;
-  border: 1.5px solid var(--mist);
-  background: rgba(209,242,255,0.05);
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 0.5rem; color: var(--mist);
-  font-size: 0.8rem; font-weight: 500;
-  cursor: pointer; transition: background 0.2s; flex-shrink: 0;
-}
-.gallery-add:hover { background: rgba(209,242,255,0.18); }
-.gallery-add-icon { font-size: 1.8rem; line-height: 1; color: var(--mist); }
-
-/* ══ TEAM ══ */
-#page-team { background: var(--white); }
-
-.team-apply-banner {
-  background: linear-gradient(120deg, var(--navy), var(--slate));
-  border-radius: 18px;
-  padding: 2.2rem 2.6rem;
-  margin-bottom: 3.5rem;
-  color: rgba(209,242,255,0.86);
-  font-size: 0.97rem; line-height: 1.8; font-weight: 300;
-}
-.team-apply-banner strong {
-  display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem; font-weight: 600;
-  color: var(--ice); margin-bottom: 0.6rem; font-style: italic;
-}
-.team-apply-banner a {
-  color: var(--ice); font-weight: 500;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-}
-
-.team-card {
-  border: 1px solid rgba(130,160,177,0.2);
-  border-radius: 20px; padding: 2.4rem;
-  background: linear-gradient(150deg, #f8fcff, #edf5fb);
-  transition: box-shadow 0.3s, transform 0.3s;
-  position: relative; overflow: hidden;
-}
-.team-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--navy), var(--mist));
-}
-.team-card:hover { box-shadow: 0 12px 40px rgba(33,64,122,0.11); transform: translateY(-4px); }
-
-.tc-photo-wrap {
-  width: 82px; height: 82px; border-radius: 50%;
-  overflow: hidden;
-  border: 2.5px solid var(--mist);
-  background: linear-gradient(135deg, var(--navy), var(--slate));
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1.3rem; position: relative;
-  transition: border-color 0.2s;
-}
-.tc-photo-wrap:hover { border-color: var(--navy); }
-.tc-photo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.tc-initials {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--ice); font-size: 1.55rem; font-weight: 600;
-  pointer-events: none; user-select: none;
-}
-
-.tc-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem;
-}
-.tc-role {
-  font-size: 0.7rem; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--slate);
-  font-weight: 600; margin-bottom: 1rem;
-}
-.tc-bio {
-  color: var(--text-mid); font-size: 0.9rem;
-  line-height: 1.75; font-weight: 300;
-}
-
-/* ══ CONTACT ══ */
-#page-contact {
-  background: linear-gradient(160deg, var(--navy) 0%, #2d5491 55%, var(--slate) 100%);
-}
-#page-contact .section-shell { padding-bottom: 90px; }
-#page-contact .section-title { color: var(--ice); }
-#page-contact .section-eyebrow { color: var(--mist); }
-#page-contact .section-rule { background: linear-gradient(90deg, var(--mist), transparent); }
-
-.contact-layout {
-  display: grid; grid-template-columns: 1fr 1.55fr;
-  gap: 5rem; align-items: start;
-}
-
-.contact-col-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.35rem; font-weight: 600;
-  color: var(--ice); margin-bottom: 1.8rem; font-style: italic;
-}
-
-.contact-item {
-  display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.6rem;
-}
-.ci-icon-box {
-  width: 38px; height: 38px;
-  background: rgba(209,242,255,0.09);
-  border: 1px solid rgba(209,242,255,0.18);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.95rem; color: var(--mist); font-weight: 600;
-}
-.ci-label {
-  font-size: 0.66rem; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--mist);
-  font-weight: 600; margin-bottom: 0.22rem;
-}
-.ci-value, .ci-value a {
-  color: rgba(209,242,255,0.8); font-size: 0.9rem;
-  text-decoration: none; font-weight: 300; line-height: 1.5; word-break: break-all;
-}
-.ci-value a:hover { color: var(--ice); text-decoration: underline; }
-
-.inquiry-form {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(209,242,255,0.15);
-  border-radius: 20px; padding: 2.8rem;
-  backdrop-filter: blur(8px);
-}
-.inquiry-form-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem; font-weight: 600;
-  color: var(--ice); margin-bottom: 1.8rem; font-style: italic;
-}
-
-.form-group { margin-bottom: 1.4rem; }
-.form-group label {
-  display: block; color: var(--mist);
-  font-size: 0.7rem; letter-spacing: 0.12em;
-  text-transform: uppercase; font-weight: 600; margin-bottom: 0.4rem;
-}
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(209,242,255,0.18);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  color: var(--ice);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.92rem; font-weight: 300;
-  outline: none; resize: vertical;
-  transition: border-color 0.2s, background 0.2s;
-}
-.form-group input::placeholder,
-.form-group textarea::placeholder { color: rgba(209,242,255,0.28); }
-.form-group input:focus,
-.form-group textarea:focus { border-color: var(--mist); background: rgba(255,255,255,0.11); }
-.form-group textarea { min-height: 130px; }
-
-.req-note {
-  color: rgba(209,242,255,0.38);
-  font-size: 0.62rem;
-  text-transform: none; letter-spacing: 0; margin-left: 0.3rem;
-}
-
-.submit-btn {
-  width: 100%;
-  background: var(--ice); color: var(--navy);
-  border: none; border-radius: 10px;
-  padding: 0.95rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.86rem; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  cursor: pointer; transition: background 0.2s, transform 0.2s;
-  margin-top: 0.2rem;
-}
-.submit-btn:hover { background: #b5e5f8; transform: translateY(-2px); }
-
-.form-success {
-  display: none;
-  background: rgba(209,242,255,0.09);
-  border: 1px solid rgba(209,242,255,0.22);
-  border-radius: 10px; padding: 1rem;
-  color: var(--ice); font-size: 0.88rem;
-  text-align: center; margin-top: 1rem;
-}
-
-/* FOOTER */
-footer {
-  background: rgba(33,64,122,0.96);
-  border-top: 1px solid rgba(209,242,255,0.09);
-  padding: 2rem 9%; text-align: center;
-}
-footer p {
-  color: rgba(209,242,255,0.38);
-  font-size: 0.78rem; font-weight: 300;
-}
-footer p span {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic; color: var(--mist);
-}
-
-/* ANIMATION */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* RESPONSIVE */
-@media (max-width: 820px) {
-  .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-}
-@media (max-width: 600px) {
-  .nav-links { gap: 1rem; }
-  .nav-links button { font-size: 0.68rem; letter-spacing: 0.06em; }
-  .nav-logo-text { font-size: 0.95rem; }
-}
-</style>
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1060px) {
+      .program-grid.three { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 820px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--navy); padding: .5rem 24px 1.4rem; box-shadow: 0 14px 24px rgba(0,0,0,.2);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid rgba(209,242,255,.1); }
+      .nav-links li:last-child { border: 0; padding-top: 1rem; }
+      .nav-links a:not(.btn) { display: block; padding: 1rem 0; border: 0; }
+      .nav-links .btn { width: 100%; }
+      .hero-inner { grid-template-columns: 1fr; padding: 64px 24px 80px; text-align: left; }
+      .hero-art { order: -1; width: 150px; justify-self: start; }
+      .hero-art::before { display: none; }
+      .program-grid, .program-grid.three { grid-template-columns: 1fr; }
+      section { padding: 72px 0; }
+    }
+    @media (max-width: 560px) {
+      .brand-text { font-size: 1.1rem; }
+      .stats, .team-grid, .row { grid-template-columns: 1fr; }
+      .hero-ctas .btn { width: 100%; }
+      form { padding: 1.6rem; }
+      .program { padding: 1.8rem; }
+      .program .slot { margin: -1.8rem -1.8rem 1.4rem; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo-area">
-    <div class="nav-logo-img">
-      <img src="images/logo.png" alt="Blue Ivy Logo">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Blue Ivy Speech and Debate, home">
+        <img src="images/logo.png" alt="" width="44" height="44">
+        <span class="brand-text">Blue Ivy <em>Speech &amp; Debate</em></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-light btn-small" href="#contact" data-interest="Donate a suit">Donate a Suit</a></li>
+      </ul>
     </div>
-    <div class="nav-logo-text" onclick="showPage('home')" style="cursor:pointer;">
-      Blue Ivy <span>Speech &amp; Debate</span>
-    </div>
-  </div>
-  <ul class="nav-links">
-    <li><button onclick="showPage('home')" id="nav-home">Home</button></li>
-    <li><button onclick="showPage('programs')" id="nav-programs">Programs</button></li>
-    <li><button onclick="showPage('archives')" id="nav-archives">Archives</button></li>
-    <li><button onclick="showPage('team')" id="nav-team">Our Team</button></li>
-    <li><button onclick="showPage('contact')" id="nav-contact">Contact</button></li>
-  </ul>
-</nav>
+  </header>
 
-<!-- ══════════ HOME ══════════ -->
-<div id="page-home" class="page active">
-  <div class="hero-banner" id="hero-banner">
-    <div class="hero-banner-overlay"></div>
-    <img src="images/banner.png" alt="Header Banner" class="hero-image">
-
-  </div>
-
-  <div class="home-content">
-    <h1 class="home-org-name">Blue Ivy <em>Speech &amp; Debate</em></h1>
-    <div class="home-rule"></div>
-
-    <h2 class="home-section-heading">Our Mission</h2>
-    <p class="home-body">
-      Blue Ivy Speech and Debate is an initiative aimed at increasing educational access to speech and debate resources.
-      <br/><br/>
-      Our organization aspires to provide guidance and teaching for more students who have a passion for speech and debate. We also aim to make Blue Ivy Speech and Debate more widespread to open more opportunities for students of all ages, across the nation.
-    </p>
-
-    <h2 class="impact-heading">Impact</h2>
-    <ul class="impact-list">
-      <li>Reaching over 185+ students across the United States</li>
-      <li>Curriculum is all original work by BISD coaches</li>
-      <li>All classes are provided at no-cost, hosted digitally, and available to anyone in the US in order to be accessible</li>
-    </ul>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 <span>Blue Ivy Speech &amp; Debate</span> &nbsp;&middot;&nbsp; All programs free &nbsp;&middot;&nbsp; Serving students across the United States</p>
-  </footer>
-</div>
-
-<!-- ══════════ PROGRAMS ══════════ -->
-<div id="page-programs" class="page">
-  <div class="section-shell">
-    <div class="section-eyebrow">What We Offer</div>
-    <h2 class="section-title">Programs</h2>
-    <div class="section-rule"></div>
-
-    <p class="programs-body">
-      Since 2022, Blue Ivy Speech and Debate has empowered students through summer camps and free virtual workshops. Led by experienced debaters, our programs range from week-long debate intensiv[...]
-    </p>
-
-    <div class="upcoming-label">Stay Tuned for Upcoming Events</div>
-    <div class="upcoming-grid">
-      <div class="upcoming-card">
-        <div class="uc-tag">Free Virtual Workshops</div>
-        <div class="uc-title">Summer Workshops 2026</div>
-        <p class="uc-dates">
-          Our workshops will be hosted on:
-          <strong>June 13, June 20, and June 27</strong><br/><br/>
-          All workshops are hosted digitally and completely free to attend.</strong><br/><br/>
-                  Sign up today!
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLScZcaqvj6xvPmZpMHIokEiJ1j_DFsz_PlT9ap0iQpe6YxiRyw/viewform?usp=dialog" target="_blank" class="form-button">Register Now</a>
-        </p>
-        </p>
-      </div>
-      <div class="upcoming-card">
-        <div class="uc-tag">Debate Intensive</div>
-        <div class="uc-title">July Advanced Workshop and August Summer Debate Camp 2026</div>
-        <p class="uc-dates">
-          Our advanced-level debate workshops will be in July. Our debate camp will be held in <strong>mid-late August</strong>.<br/><br/>
-          More details on exact dates and registration will be announced soon. Stay tuned!
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 <span>Blue Ivy Speech &amp; Debate</span> &nbsp;&middot;&nbsp; All programs free &nbsp;&middot;&nbsp; Serving students across the United States</p>
-  </footer>
-</div>
-
-<!-- ══════════ ARCHIVES ══════════ -->
-<div id="page-archives" class="page">
-  <div class="section-shell">
-    <div class="section-eyebrow">Gallery</div>
-    <h2 class="section-title">Archives</h2>
-    <div class="section-rule"></div>
-
-    <p class="archives-intro">
-      Past camps, workshops, and webinars all 100% free. We are committed to teaching students of all age groups and from all across the United States.
-    </p>
-
-    <div class="gallery-block">
-      <div class="gallery-year">2024&ndash;25</div>
-      <div class="gallery-scroll-wrapper"><div class="gallery-track" id="track-2425"></div></div>
-    </div>
-
-    <div class="gallery-block">
-      <div class="gallery-year">2023&ndash;24</div>
-      <div class="gallery-scroll-wrapper"><div class="gallery-track" id="track-2324"></div></div>
-    </div>
-
-    <div class="gallery-block">
-      <div class="gallery-year">2022&ndash;23</div>
-      <div class="gallery-scroll-wrapper"><div class="gallery-track" id="track-2223"></div></div>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 <span>Blue Ivy Speech &amp; Debate</span> &nbsp;&middot;&nbsp; All programs free &nbsp;&middot;&nbsp; Serving students across the United States</p>
-  </footer>
-</div>
-
-<!-- ══════════ TEAM ══════════ -->
-<div id="page-team" class="page">
-  <div class="section-shell">
-    <div class="section-eyebrow">Meet Us</div>
-    <h2 class="section-title">Our Team</h2>
-    <div class="section-rule"></div>
-
-    <div class="team-apply-banner">
-      <strong>We are accepting applications for team members!</strong>
-      Please apply with the following link:
-      <a href="https://forms.gle/VWtzwJqvEePubSA39" target="_blank">https://forms.gle/VWtzwJqvEePubSA39</a>.
-      Applicants will be considered on a rolling basis.
-    </div>
-
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="tc-photo-wrap">
-          <img src="images/lori_headshot.png" class="tc-photo" id="lori-photo">
-        </div>
-        <div class="tc-name">Lori Li</div>
-        <div class="tc-role">President, Blue Ivy Speech &amp; Debate</div>
-        <p class="tc-bio">Lori has done 4 years of debate in Lincoln-Douglas, Public Forum, and Parliamentary Debate. She is the New York State Lincoln Douglas Champion and UCLA Invitational Champion.
-      </div>
-
-      <div class="team-card">
-        <div class="tc-photo-wrap">
-          <img src="images/katherine_headshot.png" class="tc-photo" id="katherine-photo">
-        </div>
-        <div class="tc-name">Katherine Sheng</div>
-        <div class="tc-role">Vice President, Blue Ivy Speech &amp; Debate</div>
-        <p class="tc-bio">With three years of competitive experience, Katherine has a strong foundation in both Public Forum debate and Speech. She most notably reached the Octofinals at Lakeland.
-      </div>
-
-      <div class="team-card">
-        <div class="tc-photo-wrap">
-          <img src="images/yifan_headshot.png" class="tc-photo" id="yifan-photo">
-        </div>
-        <div class="tc-name">Yifan Gao</div>
-        <div class="tc-role">Executive Team Member</div>
-        <p class="tc-bio">Yifan has done two years of debate, qualifying for the New York State Lincoln-Douglas Championship and holds experience in Public Forum Debate. Outside of the debate rounds, Yifan has a deep enthusiasm for teaching physics.</div>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 <span>Blue Ivy Speech &amp; Debate</span> &nbsp;&middot;&nbsp; All programs free &nbsp;&middot;&nbsp; Serving students across the United States</p>
-  </footer>
-</div>
-
-<!-- ══════════ CONTACT ══════════ -->
-<div id="page-contact" class="page">
-  <div class="section-shell">
-    <div class="section-eyebrow">Get in Touch</div>
-    <h2 class="section-title">Contact</h2>
-    <div class="section-rule"></div>
-
-    <div class="contact-layout">
-      <div class="contact-info">
-        <div class="contact-col-title">Connect With Us</div>
-
-        <div class="contact-item">
-          <div class="ci-icon-box">@</div>
-          <div>
-            <div class="ci-label">Email</div>
-            <div class="ci-value"><a href="mailto:blueivy.sd@gmail.com">blueivy.sd@gmail.com</a></div>
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top" style="padding:0">
+      <div class="wrap hero-inner">
+        <div class="reveal">
+          <p class="eyebrow">Student-led nonprofit &middot; Since 2022</p>
+          <h1>Blue Ivy <em>Speech &amp; Debate</em></h1>
+          <p class="hero-lead">
+            We expand access to speech and debate for every student. Our workshops, camps and
+            monthly lectures are always free, and we're collecting suits and blazers for students
+            who need them, so no one skips a tournament for lack of coaching or something to wear.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-light" href="#contact" data-interest="Partnership">Partner With Us</a>
+            <a class="btn btn-outline" href="#contact" data-interest="Donate a suit">Donate a Suit</a>
           </div>
         </div>
-
-        <div class="contact-item">
-          <div class="ci-icon-box">Ig</div>
-          <div>
-            <div class="ci-label">Instagram</div>
-            <div class="ci-value"><a href="https://instagram.com/blueivysd" target="_blank">@blueivysd</a></div>
-          </div>
+        <div class="hero-art reveal">
+          <img src="images/logo.png" alt="Blue Ivy Speech and Debate logo: a speaker at a podium framed by ivy leaves" width="360" height="360">
         </div>
+      </div>
+      <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
 
-        <div class="contact-item">
-          <div class="ci-icon-box">Yt</div>
-          <div>
-            <div class="ci-label">YouTube</div>
-            <div class="ci-value"><a href="https://www.youtube.com/@blueivysd" target="_blank">@blueivysd</a></div>
+    <!-- ===== IMPACT ===== -->
+    <section class="impact" id="impact">
+      <div class="wrap">
+        <p class="eyebrow">Our Impact</p>
+        <h2 class="section-title">Access, not <em>privilege</em></h2>
+        <div class="rule"></div>
+        <p class="section-intro">
+          Speech and debate builds confidence, research skills and a public voice. Coaching, camps
+          and tournament clothes can cost more than many families can pay. We take those costs away.
+        </p>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="stat-num" data-count="250">250+</div>
+            <div class="stat-label">Students reached</div>
+            <p>Through workshops and camps for students across the United States.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="stat-num">$0</div>
+            <div class="stat-label">Cost to students</div>
+            <p>Every workshop and camp is free and hosted online, so anyone can join.</p>
+          </div>
+          <div class="stat reveal">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Original curriculum</div>
+            <p>Every lesson is written by Blue Ivy's own student coaches.</p>
+          </div>
+          <div class="stat reveal">
+            <!-- Replace with your real count when you have one, e.g. <div class="stat-num" data-count="120">120+</div> -->
+            <div class="stat-num">Free</div>
+            <div class="stat-label">Suits &amp; blazers</div>
+            <p>Collecting now with the House of Good Deeds, for students at American Debate League tournaments in March.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="inquiry-form">
-        <div class="inquiry-form-title">Submit an Inquiry</div>
+    <!-- ===== PROGRAMS ===== -->
+    <section class="programs" id="programs">
+      <div class="wrap">
+        <p class="eyebrow">What We Do</p>
+        <h2 class="section-title">Our Programs</h2>
+        <div class="rule"></div>
+        <p class="section-intro">
+          Experienced student debaters lead every program: workshops that build the skills to compete,
+          lectures that deepen the ideas behind the arguments, and a suit drive so students look and
+          feel ready on tournament day.
+        </p>
 
-        <div class="form-group">
-          <label for="f-name">Name</label>
-          <input type="text" id="f-name" placeholder="Your name"/>
+        <!-- ============================================================
+             IMAGE SLOTS: each program card starts with a .slot block.
+             To add a photo, put the file in images/programs/ and remove
+             the comment markers around the img line inside that slot.
+             ============================================================ -->
+        <div class="program-grid three">
+          <article class="program reveal">
+            <div class="slot" data-label="Workshop photo">
+              <!-- <img src="images/programs/workshops.jpg" alt="Students in a Blue Ivy debate workshop"> -->
+            </div>
+            <span class="tag">Free &middot; Virtual</span>
+            <h3>Speech &amp; Debate Workshops</h3>
+            <p class="next-up">Next workshops: May 2027. Dates coming soon.</p>
+            <p>
+              Since 2022, our free virtual workshops and summer camps have taught beginner to advanced
+              students. They range from single-session workshops to week-long debate intensives.
+            </p>
+            <ul class="checklist">
+              <li>Public Forum, Lincoln-Douglas, Parliamentary and speech events</li>
+              <li>Workshops, advanced series and summer debate camp</li>
+              <li>Open to students anywhere in the US, with no cost and no application fee</li>
+            </ul>
+            <!-- When the May 2027 sign-up form is ready, replace href="#contact" below with the
+                 Google Form link and add: target="_blank" rel="noopener" -->
+            <a class="btn btn-navy" href="#contact" data-interest="Attend a workshop">Get Notified</a>
+          </article>
+
+          <article class="program reveal">
+            <div class="slot" data-label="Lecture photo">
+              <!-- <img src="images/programs/lectures.jpg" alt="Blue Ivy and Eastside Philosophy lecture"> -->
+            </div>
+            <span class="tag">Free &middot; Monthly</span>
+            <h3>Philosophy Lecture Series</h3>
+            <p class="next-up">First lecture: December 2026</p>
+            <p>
+              A new monthly lecture series made with Eastside Philosophy. Each one explores the
+              philosophical ideas debaters use in rounds, from ethics to political theory.
+            </p>
+            <div class="partners" aria-label="Partner">
+              <span class="partner-chip">Eastside Philosophy</span>
+            </div>
+            <ul class="checklist">
+              <li>A new lecture posted every month</li>
+              <li>Useful for Lincoln-Douglas and any student curious about philosophy</li>
+              <li>Free to watch</li>
+            </ul>
+            <a class="btn btn-navy" href="https://www.youtube.com/@blueivysd" target="_blank" rel="noopener">Watch the Lectures</a>
+          </article>
+
+          <article class="program reveal">
+            <div class="slot" data-label="Suit drive photo">
+              <!-- <img src="images/programs/suits.jpg" alt="Donated suits and blazers ready for students"> -->
+            </div>
+            <span class="tag">Community &middot; In person</span>
+            <h3>Suit Distribution Initiative</h3>
+            <p class="next-up">Collecting now for March 2027 ADL tournaments</p>
+            <p>
+              Formal clothes shouldn't keep anyone out of competition. We're collecting donated suits
+              and blazers to give free to under-resourced students at tournaments.
+            </p>
+            <div class="partners" aria-label="Partners">
+              <span class="partner-chip">House of Good Deeds</span>
+              <span class="partner-chip">American Debate League</span>
+            </div>
+            <ul class="checklist">
+              <li>Gently used and new suits, blazers, slacks and dress shirts welcome</li>
+              <li>Handed out at American Debate League tournaments</li>
+              <li>Schools and offices can host a collection drive with us</li>
+            </ul>
+            <a class="btn btn-navy" href="#contact" data-interest="Donate a suit">Donate a Suit</a>
+          </article>
         </div>
-        <div class="form-group">
-          <label for="f-email">Email <span class="req-note">(required)</span></label>
-          <input type="email" id="f-email" placeholder="you@example.com"/>
-        </div>
-        <div class="form-group">
-          <label for="f-inquiry">Inquiry <span class="req-note">(required)</span></label>
-          <textarea id="f-inquiry" placeholder="How can we help you?"></textarea>
-        </div>
-        <button class="submit-btn" onclick="handleSubmit()">Send Inquiry</button>
-        <div class="form-success" id="form-success">Your inquiry has been received. We will get back to you soon!</div>
       </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <!-- ============================================================
+         IMAGE SLOTS: 8 gallery blocks. To add a photo:
+           1. Upload it to images/gallery/ (e.g. images/gallery/photo-1.jpg)
+           2. In that slot, remove the comment markers around the img line
+           3. Change the filename and alt text to match your photo
+         Empty slots show a coloured block. Delete any slot you don't need.
+         ============================================================ -->
+    <section class="gallery" id="gallery">
+      <div class="wrap">
+        <p class="eyebrow">Archives</p>
+        <h2 class="section-title">Gallery</h2>
+        <div class="rule"></div>
+        <p class="section-intro">Moments from our camps, workshops, lectures and suit drives.</p>
+
+        <div class="gallery-grid">
+          <div class="slot reveal" data-label="Summer camp">
+            <!-- <img src="images/gallery/photo-1.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Workshops">
+            <!-- <img src="images/gallery/photo-2.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Lectures">
+            <!-- <img src="images/gallery/photo-3.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Suit drive">
+            <!-- <img src="images/gallery/photo-4.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Tournaments">
+            <!-- <img src="images/gallery/photo-5.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Our coaches">
+            <!-- <img src="images/gallery/photo-6.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Community">
+            <!-- <img src="images/gallery/photo-7.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+          <div class="slot reveal" data-label="Coming soon">
+            <!-- <img src="images/gallery/photo-8.jpg" alt="Describe the photo" loading="lazy"> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="team" id="team">
+      <div class="wrap">
+        <p class="eyebrow">Meet Us</p>
+        <h2 class="section-title">Our Team</h2>
+        <div class="rule"></div>
+
+        <div class="team-grid">
+          <article class="member reveal">
+            <img src="images/team/lori.jpg" alt="Lori Li" width="84" height="84" loading="lazy">
+            <h3>Lori Li</h3>
+            <p class="role">President</p>
+            <p>Lori has competed for four years in Lincoln-Douglas, Public Forum and Parliamentary Debate. She is the New York State Lincoln-Douglas Champion and UCLA Invitational Champion.</p>
+          </article>
+          <article class="member reveal">
+            <img src="images/team/katherine.jpg" alt="Katherine Sheng" width="84" height="84" loading="lazy">
+            <h3>Katherine Sheng</h3>
+            <p class="role">Vice President</p>
+            <p>With three years of competitive experience in Public Forum and Speech, Katherine most notably reached Octofinals at Lakeland.</p>
+          </article>
+          <article class="member reveal">
+            <img src="images/team/yifan.jpg" alt="Yifan Gao" width="84" height="84" loading="lazy">
+            <h3>Yifan Gao</h3>
+            <p class="role">Executive Team Member</p>
+            <p>Yifan has two years of debate experience, qualified for the New York State Lincoln-Douglas Championship and competes in Public Forum. Outside of rounds, Yifan loves teaching physics.</p>
+          </article>
+        </div>
+
+        <div class="join-banner">
+          <div>
+            <strong>Join the team</strong>
+            <span>We're accepting applications on a rolling basis.</span>
+          </div>
+          <a class="btn btn-light" href="https://forms.gle/VWtzwJqvEePubSA39" target="_blank" rel="noopener">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT / GET INVOLVED ===== -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Get Involved</p>
+        <h2 class="section-title">Work with us</h2>
+        <div class="rule"></div>
+        <p class="section-intro">Tell us a bit about yourself and we'll reply within a few days.</p>
+
+        <div class="contact-grid">
+          <div>
+            <ul class="who">
+              <li><strong>Councilmember &amp; government offices</strong><span>Co-host a workshop, lecture or suit drive for students in your district.</span></li>
+              <li><strong>Schools &amp; debate coaches</strong><span>Bring free workshops to your students or request suits for your team.</span></li>
+              <li><strong>Donors &amp; businesses</strong><span>Donate suits and blazers, or sponsor a camp.</span></li>
+            </ul>
+            <div class="direct">
+              <p class="label">Email</p>
+              <p><a href="mailto:blueivy.sd@gmail.com">blueivy.sd@gmail.com</a></p>
+              <p class="label">Follow</p>
+              <p><a href="https://instagram.com/blueivysd" target="_blank" rel="noopener">Instagram @blueivysd</a></p>
+              <p><a href="https://www.youtube.com/@blueivysd" target="_blank" rel="noopener">YouTube @blueivysd</a></p>
+            </div>
+          </div>
+
+          <!-- Sends to blueivy.sd@gmail.com via FormSubmit (free, no account).
+               The FIRST submission triggers a one-time activation email to that inbox: click "Activate". -->
+          <form id="contact-form" action="https://formsubmit.co/blueivy.sd@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New inquiry from the Blue Ivy website">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.org">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="org">Organization <span class="opt">(optional)</span></label>
+                <input id="org" name="organization" type="text" autocomplete="organization" placeholder="School, office or company">
+              </div>
+              <div class="field">
+                <label for="role">I am a&hellip;</label>
+                <select id="role" name="role" required>
+                  <option value="" disabled selected>Select one</option>
+                  <option>Councilmember / government office</option>
+                  <option>School / debate coach</option>
+                  <option>Donor / business</option>
+                  <option>Student / parent</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>I'm interested in</legend>
+              <div class="chips">
+                <label><input type="checkbox" name="interest" value="Partnership"><span>Partnership</span></label>
+                <label><input type="checkbox" name="interest" value="Donate a suit"><span>Donate a suit</span></label>
+                <label><input type="checkbox" name="interest" value="Attend a workshop"><span>Attend a workshop</span></label>
+                <label><input type="checkbox" name="interest" value="Host a workshop"><span>Host a workshop</span></label>
+                <label><input type="checkbox" name="interest" value="Request suits"><span>Request suits</span></label>
+                <label><input type="checkbox" name="interest" value="Volunteer"><span>Volunteer</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required placeholder="How would you like to work together?"></textarea>
+            </div>
+
+            <button class="btn btn-light" type="submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>&copy; <span id="year">2026</span> <em>Blue Ivy Speech &amp; Debate</em> &middot; All programs free</p>
+      <nav aria-label="Footer">
+        <a href="mailto:blueivy.sd@gmail.com">Email</a>
+        <a href="https://instagram.com/blueivysd" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@blueivysd" target="_blank" rel="noopener">YouTube</a>
+      </nav>
     </div>
-  </div>
-
-  <footer style="background:rgba(18,30,60,0.5);border-top:1px solid rgba(209,242,255,0.07);">
-    <p>&copy; 2025 <span>Blue Ivy Speech &amp; Debate</span> &nbsp;&middot;&nbsp; All programs free &nbsp;&middot;&nbsp; Serving students across the United States</p>
   </footer>
-</div>
 
-<script>
-// PAGE NAVIGATION
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  document.getElementById('nav-' + id).classList.add('active');
-  window.scrollTo(0, 0);
-}
-document.getElementById('nav-home').classList.add('active');
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-// HERO IMAGE
-function loadHeroImage(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const banner = document.getElementById('hero-banner');
-    document.getElementById('hero-placeholder').style.display = 'none';
-    let img = banner.querySelector('img.hero-img');
-    if (!img) {
-      img = document.createElement('img');
-      img.className = 'hero-img';
-      banner.insertBefore(img, banner.firstChild);
-    }
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+    // Mobile menu
+    const toggle = document.querySelector('.menu-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
 
-// GALLERIES
-function createSlot() {
-  const slot = document.createElement('div');
-  slot.className = 'gallery-slot';
-  const cross = document.createElement('div'); cross.className = 'slot-cross'; cross.textContent = '+';
-  const label = document.createElement('span'); label.textContent = 'Click to add image';
-  const input = document.createElement('input');
-  input.type = 'file'; input.accept = 'image/*';
-  input.onchange = e => loadGalleryImage(e, slot);
-  slot.appendChild(cross);
-  slot.appendChild(label);
-  slot.appendChild(input);
-  return slot;
-}
+    // CTA buttons pre-tick the matching interest in the form
+    document.querySelectorAll('[data-interest]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = document.querySelector(`.chips input[value="${btn.dataset.interest}"]`);
+        if (box) box.checked = true;
+      });
+    });
 
-function loadGalleryImage(event, slot) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    slot.querySelector('.slot-cross') && slot.querySelector('.slot-cross').remove();
-    slot.querySelector('span') && slot.querySelector('span').remove();
-    let img = slot.querySelector('img');
-    if (!img) { img = document.createElement('img'); slot.appendChild(img); }
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+    // Highlight the current section in the nav
+    const navLinks = [...document.querySelectorAll('.nav-links a:not(.btn)')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
-function buildGallery(trackId, count) {
-  const track = document.getElementById(trackId);
-  for (let i = 0; i < count; i++) track.appendChild(createSlot());
-  const addBtn = document.createElement('div');
-  addBtn.className = 'gallery-add';
-  const addIcon = document.createElement('div'); addIcon.className = 'gallery-add-icon'; addIcon.textContent = '+';
-  const addLabel = document.createElement('span'); addLabel.textContent = 'Add photo';
-  addBtn.appendChild(addIcon); addBtn.appendChild(addLabel);
-  addBtn.onclick = () => track.insertBefore(createSlot(), addBtn);
-  track.appendChild(addBtn);
-}
+    // Fade-in on scroll + count-up
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        const num = e.target.querySelector('[data-count]');
+        if (num && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const end = +num.dataset.count, t0 = performance.now();
+          const tick = t => {
+            const p = Math.min((t - t0) / 1200, 1);
+            num.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + '+';
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+        reveal.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
 
-buildGallery('track-2425', 6);
-buildGallery('track-2324', 6);
-buildGallery('track-2223', 6);
+    // Contact form: send in the background, show a real success/error message
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      status.className = 'form-status';
+      if (!form.checkValidity()) {
+        status.textContent = 'Please fill in your name, email, who you are and a message.';
+        status.classList.add('err');
+        form.querySelector(':invalid').focus();
+        return;
+      }
+      const data = new FormData(form);
+      // Combine checked interests into one readable line
+      const interests = data.getAll('interest');
+      data.delete('interest');
+      data.append('interested_in', interests.join(', ') || 'Not specified');
 
-// FORM
-function handleSubmit() {
-  const email = document.getElementById('f-email').value.trim();
-  const inquiry = document.getElementById('f-inquiry').value.trim();
-  if (!email || !inquiry) { alert('Please fill in all required fields (Email and Inquiry).'); return; }
-  document.getElementById('form-success').style.display = 'block';
-  document.getElementById('f-name').value = '';
-  document.getElementById('f-email').value = '';
-  document.getElementById('f-inquiry').value = '';
-  setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 6000);
-}
-</script>
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/blueivy.sd@gmail.com', {
+          method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Thank you! Your message was sent. We’ll be in touch soon.';
+        status.classList.add('ok');
+      } catch {
+        status.innerHTML = 'Something went wrong. Please email us at <a href="mailto:blueivy.sd@gmail.com">blueivy.sd@gmail.com</a>.';
+        status.classList.add('err');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send Message';
+      }
+    });
+  </script>
 </body>
 </html>
