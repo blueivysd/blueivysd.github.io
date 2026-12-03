@@ -217,6 +217,54 @@
     .gallery-grid .slot:nth-child(7) { background: linear-gradient(150deg, var(--navy-deep), var(--tile-3)); }
     .gallery-grid .slot:nth-child(8) { background: linear-gradient(150deg, var(--tile-2), var(--tile-1)); }
 
+        /* ---------- Video links ---------- */
+    a.slot { text-decoration: none; }
+    a.slot img { transition: transform .4s ease; }
+    a.slot:hover img { transform: scale(1.05); }
+    .slot .play {
+      position: absolute; top: 50%; left: 50%; z-index: 2;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(255,255,255,.92); box-shadow: 0 6px 20px rgba(0,0,0,.25);
+      transform: translate(-50%, -50%); transition: transform .2s ease;
+    }
+    .slot .play::before {
+      content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+      border-left: 18px solid var(--navy); border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+    }
+    a.slot:hover .play { transform: translate(-50%, -50%) scale(1.1); }
+    .slot .caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 1.8rem 1rem .8rem; color: #fff; font-size: .85rem; font-weight: 500;
+      background: linear-gradient(transparent, rgba(16, 32, 64, .85));
+    }
+
+    <a class="slot reveal" href="https://www.youtube.com/watch?v=-COMb-kwidk" target="_blank" rel="noopener" aria-label="Watch Intro to Public Forum workshop on YouTube">
+  <img src="https://img.youtube.com/vi/-COMb-kwidk/maxresdefault.jpg"
+       onerror="this.onerror=null; this.src=this.src.replace('maxresdefault','hqdefault')"
+       alt="" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+  <span class="caption">Intro to Debate
+</span>
+</a>
+
+    <a class="slot reveal" href="https://www.youtube.com/watch?v=Ip3vgyLVtLM" target="_blank" rel="noopener" aria-label="Watch Intro to Public Forum workshop on YouTube">
+  <img src="https://img.youtube.com/vi/Ip3vgyLVtLM/maxresdefault.jpg"
+       onerror="this.onerror=null; this.src=this.src.replace('maxresdefault','hqdefault')"
+       alt="" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+  <span class="caption">Intro to Lincoln-Douglas
+</span>
+</a>
+
+    <a class="slot reveal" href="https://www.youtube.com/watch?v=hRSdx9b4EwY" target="_blank" rel="noopener" aria-label="Watch Intro to Public Forum workshop on YouTube">
+  <img src="https://img.youtube.com/vi/hRSdx9b4EwY/maxresdefault.jpg"
+       onerror="this.onerror=null; this.src=this.src.replace('maxresdefault','hqdefault')"
+       alt="" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+  <span class="caption"Intro to Public Forum
+</span>
+</a>
+    
     /* ---------- Team ---------- */
     .team { background: var(--off-white); }
     .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 3rem; }
