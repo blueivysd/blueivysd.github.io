@@ -38,6 +38,8 @@
       --tile-3: #627FA0;
       --white: #FFFFFF;
       --off-white: #F4FAFD;
+      --heading: #1A365D;
+      --surface: #EDF4FA;
       --text-dark: #1A2E4A;
       --text-mid: #3A5068;
       --line: rgba(130,160,177,.3);
@@ -100,26 +102,29 @@
 
     /* ---------- Hero ---------- */
     .hero { color: var(--ice); background: radial-gradient(ellipse at 85% 10%, rgba(209,242,255,.16), transparent 55%), linear-gradient(160deg, var(--navy) 0%, #2D5491 60%, var(--slate) 100%); }
-    .hero-inner { padding: 64px 24px 72px; }
+    .hero-inner { padding: 52px 24px 40px; }
     .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--slate); margin-bottom: .6rem; }
     .hero .eyebrow { color: var(--ice-soft); }
-    .hero h1 { font: 600 clamp(2.4rem, 5.5vw, 4rem)/1.05 var(--serif); color: var(--white); margin-bottom: 1rem; }
+    .hero h1 { font: 600 clamp(2.4rem, 5.5vw, 3.6rem)/1.05 var(--serif); color: var(--white); margin-bottom: .8rem; }
     .hero h1 em { font-weight: 500; color: var(--ice-soft); }
-    .hero p { max-width: 620px; font-weight: 300; font-size: 1.08rem; color: rgba(209,242,255,.92); }
+    .hero p.lead { max-width: 620px; font-weight: 300; font-size: 1.08rem; color: rgba(209,242,255,.92); }
     .tiles { display: grid; grid-template-columns: repeat(4, 1fr); height: 12px; }
     .tiles span:nth-child(1) { background: var(--tile-1); } .tiles span:nth-child(2) { background: var(--tile-2); }
     .tiles span:nth-child(3) { background: var(--tile-3); } .tiles span:nth-child(4) { background: var(--navy); }
 
-    /* ---------- Main tabs ---------- */
-    .tabbar { display: flex; gap: .6rem; margin: -26px 0 2rem; position: relative; z-index: 2; flex-wrap: wrap; }
-    .tab { display: inline-flex; align-items: center; gap: .55rem; background: var(--white); color: var(--navy); border: 1px solid var(--line); border-radius: 999px; padding: .85rem 1.4rem; font-weight: 600; font-size: .92rem; cursor: pointer; box-shadow: var(--shadow); transition: background .2s, color .2s; }
-    .tab svg { width: 18px; height: 18px; }
-    .tab[aria-selected="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    /* ---------- Main tabs (in hero) ---------- */
+    .tabbar { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .tab { display: inline-flex; align-items: baseline; gap: .5rem; background: transparent; color: var(--ice); border: 1px solid rgba(209,242,255,.45); border-radius: 999px; padding: .75rem 1.3rem; font-weight: 600; font-size: .9rem; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .tab:hover { border-color: var(--ice); background: rgba(209,242,255,.08); }
+    .tab .num { font-size: .72rem; letter-spacing: .12em; opacity: .7; font-variant-numeric: tabular-nums; }
+    .tab[aria-selected="true"] { background: var(--white); color: var(--heading); border-color: var(--white); }
+    .tab[aria-selected="true"] .num { opacity: .55; }
+    .panels { padding-top: 2.2rem; }
     .panel { padding-bottom: 80px; }
     .panel[hidden] { display: none; }
 
     /* ---------- Cards & controls ---------- */
-    .card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    .card { background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--navy); border-radius: 16px; box-shadow: var(--shadow); }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.3rem; margin-bottom: 1.4rem; }
     .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
     .label-sm { font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
@@ -132,8 +137,8 @@
     .sandbox { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.4rem; align-items: start; }
     .workspace { padding: 1.8rem; }
     .ws-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-    .ws-title { font: 600 1.8rem/1.1 var(--serif); color: var(--navy); }
-    .ws-title em { color: var(--slate); font-weight: 500; }
+    .ws-title { font: 600 1.8rem/1.1 var(--serif); color: var(--heading); }
+    .ws-title em { color: var(--slate); font-weight: 500; font-style: italic; }
     .save-note { font-size: .78rem; color: var(--mist); }
 
     .field { margin-bottom: 1rem; }
@@ -148,14 +153,15 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .row-res { display: grid; grid-template-columns: 1fr 180px; gap: 1rem; }
 
-    .section-label { display: flex; align-items: center; gap: .8rem; font: 600 1.25rem var(--serif); color: var(--navy); margin: 1.6rem 0 .9rem; }
+    .section-label { display: flex; align-items: center; gap: .8rem; font: 600 1.25rem var(--serif); color: var(--heading); margin: 1.6rem 0 .9rem; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--mist), transparent); }
-    .framework-box { background: linear-gradient(150deg, #F6FBFF, #EAF4FB); border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: 14px; padding: 1.2rem 1.2rem .3rem; }
+    .framework-box { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--navy); border-radius: 12px; padding: 1.2rem 1.2rem .3rem; }
+    .framework-box input, .framework-box textarea { background: var(--white); }
 
-    .contention { border: 1px solid var(--line); border-radius: 16px; margin-bottom: 1rem; overflow: hidden; background: var(--white); }
-    .contention-head { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; background: linear-gradient(90deg, rgba(33,64,122,.06), transparent); border-bottom: 1px solid var(--line); }
-    .c-num { flex-shrink: 0; background: var(--navy); color: var(--ice); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: .32rem .7rem; border-radius: 999px; }
-    .contention-head input { background: transparent; border: 1px solid transparent; font-weight: 600; padding: .45rem .6rem; }
+    .contention { border: 1px solid var(--line); border-top: 2px solid var(--navy); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; background: var(--white); }
+    .contention-head { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .c-num { flex-shrink: 0; color: var(--heading); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-right: .7rem; border-right: 1px solid var(--line); }
+    .contention-head input { background: transparent; font-family: var(--serif); font-size: 1.1rem; color: var(--heading); border: 1px solid transparent; font-weight: 600; padding: .45rem .6rem; }
     .contention-head input:hover { border-color: var(--line); }
     .icon-btn { flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--slate); cursor: pointer; transition: color .2s, border-color .2s; }
     .icon-btn:hover { color: var(--bad); border-color: var(--bad); }
@@ -173,9 +179,11 @@
     .flow-h small { display: block; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: .6rem; opacity: .75; }
     .flow-h.side-a { background: var(--navy); color: var(--white); }
     .flow-h.side-b { background: var(--ice); color: var(--navy); }
+    .flow-h.side-c { background: var(--surface); color: var(--slate); }
     .flow-num { display: grid; place-items: center; font-size: .7rem; color: var(--mist); background: var(--off-white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .flow textarea { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; min-height: 66px; font-size: .84rem; resize: vertical; background: var(--white); }
     .flow textarea.col-b { background: #F7FBFE; }
+    .flow textarea.col-c { background: #FAFCFE; font-size: .8rem; color: var(--text-mid); }
     .flow textarea:focus { box-shadow: inset 0 0 0 2px var(--navy); }
 
     /* ---------- Timer ---------- */
@@ -210,7 +218,7 @@
     .modal[hidden] { display: none; }
     .modal-box { background: var(--white); border-radius: 20px; width: min(760px, 100%); max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.3); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 1.3rem 1.6rem; border-bottom: 1px solid var(--line); }
-    .modal-head h2 { font: 600 1.6rem var(--serif); color: var(--navy); }
+    .modal-head h2 { font: 600 1.6rem var(--serif); color: var(--heading); }
     .modal pre { flex: 1; overflow: auto; margin: 0; padding: 1.2rem 1.6rem; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-dark); background: var(--off-white); white-space: pre-wrap; }
     .modal-foot { display: flex; gap: .7rem; justify-content: flex-end; flex-wrap: wrap; padding: 1.1rem 1.6rem; border-top: 1px solid var(--line); }
     .icon-btn.close:hover { color: var(--navy); border-color: var(--navy); }
@@ -223,27 +231,28 @@
     .quiz-score { font-size: .82rem; font-weight: 600; color: var(--navy); background: var(--ice); padding: .35rem .8rem; border-radius: 999px; }
     .progress { height: 6px; background: var(--off-white); border-radius: 6px; overflow: hidden; margin-bottom: 1.6rem; }
     .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--navy), var(--mist)); width: 0; transition: width .4s ease; }
-    .cat-tag { display: inline-block; background: var(--navy); color: var(--ice); font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .3rem .75rem; border-radius: 999px; margin-bottom: .9rem; }
-    .q-text { font: 600 clamp(1.4rem, 2.6vw, 1.85rem)/1.25 var(--serif); color: var(--navy); margin-bottom: 1.4rem; }
-    .q-quote { display: block; font: italic 500 1.15rem/1.4 var(--serif); color: var(--slate); background: var(--off-white); border-left: 3px solid var(--mist); padding: .8rem 1rem; border-radius: 0 10px 10px 0; margin-top: .8rem; }
+    .cat-tag { display: inline-block; color: var(--slate); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: .6rem; }
+    .q-text { font: 600 clamp(1.4rem, 2.6vw, 1.85rem)/1.25 var(--serif); color: var(--heading); margin-bottom: 1.4rem; }
+    .q-quote { display: block; font: italic 500 1.15rem/1.4 var(--serif); color: var(--slate); background: var(--surface); border-left: 3px solid var(--mist); padding: .8rem 1rem; border-radius: 0 10px 10px 0; margin-top: .8rem; }
     .options { display: grid; gap: .7rem; }
-    .opt { display: flex; align-items: center; gap: .9rem; width: 100%; text-align: left; background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: .95rem 1.1rem; font-size: .98rem; color: var(--text-dark); cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
-    .opt:hover:not(:disabled) { border-color: var(--navy); transform: translateX(3px); }
-    .opt .letter { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--off-white); color: var(--navy); font-weight: 700; font-size: .8rem; }
+    .opt { display: flex; align-items: stretch; width: 100%; text-align: left; background: var(--surface); border: 1px solid rgba(26,54,93,.18); border-radius: 6px; padding: 0; font-size: .98rem; color: var(--text-dark); cursor: pointer; transition: border-color .15s, background .15s; }
+    .opt:hover:not(:disabled) { border-color: var(--heading); background: #E4EEF8; }
+    .opt .letter { flex-shrink: 0; width: 46px; display: grid; place-items: center; border-right: 1px solid rgba(26,54,93,.18); color: var(--heading); font-weight: 700; font-size: .8rem; letter-spacing: .06em; }
+    .opt .otext { padding: .9rem 1.1rem; }
     .opt:disabled { cursor: default; }
     .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
-    .opt.correct .letter { background: var(--ok); color: #fff; }
+    .opt.correct .letter { color: var(--ok); border-right-color: rgba(30,122,76,.3); }
     .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
-    .opt.wrong .letter { background: var(--bad); color: #fff; }
-    .opt.dim { opacity: .55; }
-    .explain { margin-top: 1.3rem; border-radius: 14px; padding: 1.1rem 1.2rem; font-size: .94rem; color: var(--text-mid); background: var(--off-white); border-left: 4px solid var(--navy); }
+    .opt.wrong .letter { color: var(--bad); border-right-color: rgba(163,58,58,.3); }
+    .opt.dim { opacity: .5; }
+    .explain { margin-top: 1.3rem; border-radius: 6px; padding: 1.1rem 1.2rem; font-size: .94rem; color: var(--text-mid); background: var(--surface); border-left: 3px solid var(--navy); }
     .explain strong { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .3rem; }
     .explain.ok { border-left-color: var(--ok); } .explain.bad { border-left-color: var(--bad); }
     .explain.ok strong { color: var(--ok); } .explain.bad strong { color: var(--bad); }
     .quiz-next { display: flex; justify-content: flex-end; margin-top: 1.3rem; }
 
     .results { text-align: center; }
-    .big-score { font: 700 clamp(3.5rem, 9vw, 5.5rem)/1 var(--serif); color: var(--navy); margin: .4rem 0; }
+    .big-score { font: 700 clamp(3.5rem, 9vw, 5.5rem)/1 var(--serif); color: var(--heading); margin: .4rem 0; }
     .big-score small { font-size: .45em; color: var(--slate); font-weight: 500; }
     .verdict { font: italic 500 1.35rem var(--serif); color: var(--slate); margin-bottom: 2rem; }
     .breakdown { display: grid; gap: 1rem; text-align: left; margin: 0 auto 2rem; max-width: 560px; }
@@ -254,7 +263,7 @@
     .bd-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--navy), var(--tile-3)); border-radius: 10px; transition: width .8s ease; }
     .results-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
     .review { text-align: left; margin-top: 2rem; display: grid; gap: .8rem; }
-    .review-item { border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 12px; padding: 1rem 1.1rem; font-size: .9rem; color: var(--text-mid); }
+    .review-item { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--bad); border-radius: 6px; padding: 1rem 1.1rem; font-size: .9rem; color: var(--text-mid); }
     .review-item b { color: var(--navy); display: block; margin-bottom: .3rem; font-size: .95rem; }
     .review-item .ans { color: var(--ok); font-weight: 600; }
 
@@ -304,7 +313,7 @@
       .row-2, .row-res { grid-template-columns: 1fr; }
       .workspace, .quiz-card { padding: 1.3rem; }
       .toolbar { padding: 1rem; }
-      .tab { flex: 1; justify-content: center; padding: .8rem 1rem; font-size: .85rem; }
+      .tab { flex: 1 1 100%; justify-content: flex-start; padding: .75rem 1.1rem; font-size: .88rem; }
     }
     @media (max-width: 560px) {
       .seg .long { display: none; } .seg .short { display: inline; }
@@ -345,26 +354,19 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="eyebrow">Free for every student</p>
+        <p class="eyebrow">Free practice tools &middot; Built by coaches</p>
         <h1>Student <em>Toolkit</em></h1>
-        <p>Build your case, flow a round, time every speech and test what you know. Everything runs
-          in your browser and saves on your own device. Nothing is sent anywhere.</p>
+        <p class="lead">Write your case, flow practice rounds, run speech times and drill the theory.
+          No login. Your work saves in this browser and never leaves your device.</p>
+        <div class="tabbar" role="tablist" aria-label="Toolkit sections">
+          <button class="tab" role="tab" id="tab-sandbox" aria-controls="panel-sandbox" aria-selected="true"><span class="num">01 /</span> Flow &amp; Case Sandbox</button>
+          <button class="tab" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1"><span class="num">02 /</span> Debate &amp; Philosophy Quiz</button>
+        </div>
       </div>
       <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </section>
 
-    <div class="wrap">
-      <div class="tabbar" role="tablist" aria-label="Toolkit sections">
-        <button class="tab" role="tab" id="tab-sandbox" aria-controls="panel-sandbox" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
-          Flow &amp; Case Sandbox
-        </button>
-        <button class="tab" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>
-          Debate &amp; Philosophy Quiz
-        </button>
-      </div>
-
+    <div class="wrap panels">
       <!-- ===================== TAB 1: SANDBOX ===================== -->
       <section class="panel" id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox">
         <div class="card toolbar">
@@ -379,7 +381,7 @@
           <div class="toolbar-group">
             <div class="seg" id="view-seg" role="group" aria-label="Workspace view">
               <button data-view="case" aria-pressed="true">Case Builder</button>
-              <button data-view="flow" aria-pressed="false">Flow Sheet</button>
+              <button data-view="flow" aria-pressed="false">Live Round Flow</button>
             </div>
             <button class="btn btn-navy btn-small" id="export-btn">Export / Print Notes</button>
             <button class="btn btn-ghost btn-small" id="clear-btn">Clear</button>
@@ -487,7 +489,7 @@
           ['Aff Prep', 240, 'prep'],
           ['Neg Prep', 240, 'prep']
         ],
-        flow: [['AC', 'Aff', 'a'], ['NC', 'Neg', 'b'], ['1AR', 'Aff', 'a'], ['NR', 'Neg', 'b'], ['2AR', 'Aff', 'a']]
+        flow: [['AC', 'Aff', 'a'], ['CX', 'of Aff', 'c'], ['NC', 'Neg', 'b'], ['CX', 'of Neg', 'c'], ['1AR', 'Aff', 'a'], ['NR', 'Neg', 'b'], ['2AR', 'Aff', 'a']]
       },
       PF: {
         name: 'Public Forum',
@@ -508,7 +510,7 @@
           ['1st Team Prep', 180, 'prep'],
           ['2nd Team Prep', 180, 'prep']
         ],
-        flow: [['1st Const.', '1st team', 'a'], ['2nd Const.', '2nd team', 'b'], ['1st Rebuttal', '1st team', 'a'], ['2nd Rebuttal', '2nd team', 'b'],
+        flow: [['1st Constructive', '1st team', 'a'], ['2nd Constructive', '2nd team', 'b'], ['Crossfire', 'notes', 'c'], ['1st Rebuttal', '1st team', 'a'], ['2nd Rebuttal', '2nd team', 'b'],
                ['1st Summary', '1st team', 'a'], ['2nd Summary', '2nd team', 'b'], ['1st Final Focus', '1st team', 'a'], ['2nd Final Focus', '2nd team', 'b']]
       },
       Parli: {
@@ -531,7 +533,7 @@
     /* =========================================================
        STATE + SAVING (localStorage, wrapped so it never breaks)
        ========================================================= */
-    const KEY = 'bisd-toolkit-v1';
+    const KEY = 'bisd-toolkit-v2';
     const blankContention = () => ({ title: '', claim: '', warrant: '', impact: '' });
     const blankFormat = () => ({
       resolution: '', side: '', value: '', criterion: '', framework: '', definitions: '',
@@ -595,7 +597,7 @@
 
     function renderCase() {
       const d = cur(), f = F();
-      wsTitle.innerHTML = `${f.name} <em>Case</em>`;
+      wsTitle.innerHTML = `Case <em>Builder</em>`;
       ws.replaceChildren();
 
       // Resolution + side
@@ -651,9 +653,9 @@
        ========================================================= */
     function renderFlow() {
       const d = cur(), f = F();
-      wsTitle.innerHTML = `${f.name} <em>Flow</em>`;
+      wsTitle.innerHTML = `Live Round <em>Flow</em>`;
       ws.replaceChildren();
-      ws.append(el('p', { class: 'flow-help', text: 'Write each argument on its own row, and line up responses in the same row across speeches, so you can see what was dropped.' }));
+      ws.append(el('p', { class: 'flow-help', text: `${f.name}. One argument per row. Line up each response in the same row as the argument it answers, so anything dropped shows up as a blank cell.` }));
       const cols = f.flow;
       const grid = el('div', { class: 'flow', style: `grid-template-columns: 38px repeat(${cols.length}, minmax(180px, 1fr))` });
       grid.append(el('div', { class: 'flow-num', style: 'border-bottom:1px solid var(--line)' }, '#'));
@@ -662,7 +664,7 @@
         grid.append(el('div', { class: 'flow-num', text: r + 1 }));
         cols.forEach(([name, , side], c) => {
           const k = `${r}-${c}`;
-          const ta = el('textarea', { class: side === 'b' ? 'col-b' : '', 'aria-label': `${name}, row ${r + 1}` });
+          const ta = el('textarea', { class: side === 'b' ? 'col-b' : side === 'c' ? 'col-c' : '', 'aria-label': `${name}, row ${r + 1}` });
           ta.value = d.flow[k] || '';
           ta.addEventListener('input', () => { if (ta.value) d.flow[k] = ta.value; else delete d.flow[k]; save(); });
           grid.append(ta);
@@ -888,73 +890,71 @@
        QUIZ
        ========================================================= */
     const Q = [
-      // ---- LD Philosophy ----
-      { cat: 'LD Philosophy', q: 'Which principle says you should act only on rules that you could will everyone to follow?',
+      // ---- LD Philosophy Frameworks (7) ----
+      { cat: 'LD Philosophy Frameworks', q: 'Which principle says you should act only on rules you could will everyone to follow?',
         o: ["Kant's categorical imperative", "Bentham's principle of utility", "Mill's harm principle", "Rawls's difference principle"], a: 0,
-        e: "Kant's first formulation of the categorical imperative asks whether your maxim (the rule behind your action) could become a universal law without contradiction. Lying fails the test: if everyone lied, no one would believe anyone, so lying couldn't work." },
-      { cat: 'LD Philosophy', q: 'An LD debater argues that deceiving a customer is wrong even if it makes everyone happier, because it uses the customer merely as a means. Which framework is this?',
+        e: "Kant's first formulation asks whether your maxim could become a universal law without contradicting itself. Lying fails: if everyone lied, no one would believe anyone, so the lie couldn't work." },
+      { cat: 'LD Philosophy Frameworks', q: 'An LD debater says deceiving a customer is wrong even if it makes everyone happier, because it uses the customer merely as a means. Which framework is that?',
         o: ['Act utilitarianism', 'Kantian deontology', 'Ethical egoism', 'Hobbesian social contract'], a: 1,
-        e: "This is Kant's humanity formulation: treat people always as ends in themselves, never merely as means. Deontology judges actions by duties and rules, not by outcomes, which is why the happiness it produces doesn't matter here." },
-      { cat: 'LD Philosophy', q: 'Utilitarianism judges whether an action is right mainly by…',
+        e: "That's Kant's humanity formulation: treat people as ends, never merely as means. Deontology judges the act by duty, not outcome, so the extra happiness doesn't save it." },
+      { cat: 'LD Philosophy Frameworks', q: 'A utilitarian judges whether an action is right mainly by…',
         o: ['Whether it follows a universal duty', 'Whether rational people would consent to it', 'Its consequences for overall well-being', 'The character of the person acting'], a: 2,
-        e: 'Utilitarians such as Jeremy Bentham and John Stuart Mill hold that the right action produces the greatest overall happiness or well-being. Common LD criteria like "maximizing well-being" are utilitarian. Typical answers to it: it can justify violating individual rights, and consequences are hard to predict.' },
-      { cat: 'LD Philosophy', q: 'Which philosopher asked us to choose principles of justice from behind a "veil of ignorance," without knowing our own place in society?',
+        e: 'Bentham and Mill: the right act produces the most overall well-being. Expect two answers to it in round: it can justify violating rights, and consequences are hard to predict.' },
+      { cat: 'LD Philosophy Frameworks', q: 'You are asked to pick rules for society without knowing whether you will be rich or poor, healthy or sick. Whose thought experiment is this?',
         o: ['Thomas Hobbes', 'Immanuel Kant', 'John Stuart Mill', 'John Rawls'], a: 3,
-        e: "In A Theory of Justice (1971), John Rawls argued that people in this \"original position\" would choose fair principles, including protecting the least advantaged (the difference principle). It's a common source for justice and fairness criteria in LD." },
-      { cat: 'LD Philosophy', q: 'Which social contract theorist argued that without government, life would be "nasty, brutish, and short," so people give up freedoms to a strong sovereign?',
+        e: "Rawls's veil of ignorance (A Theory of Justice, 1971). Behind it, he argues, people would protect the least advantaged. It's a strong source for fairness and justice criteria." },
+      { cat: 'LD Philosophy Frameworks', q: 'Which social contract theorist argued that without government life would be "nasty, brutish, and short," so people trade freedom for a strong sovereign?',
         o: ['John Locke', 'Thomas Hobbes', 'Jean-Jacques Rousseau', 'John Stuart Mill'], a: 1,
-        e: "Thomas Hobbes made this argument in Leviathan (1651). Debaters use Hobbes to argue that security and order come first, since without them no other rights can be enjoyed." },
-      { cat: 'LD Philosophy', q: 'Which thinker argued that people have natural rights to life, liberty and property, and that government gets its authority from the consent of the governed?',
+        e: 'Hobbes, Leviathan (1651). Use him when your case prioritizes security and order: without them, no other right can be enjoyed.' },
+      { cat: 'LD Philosophy Frameworks', q: 'Which thinker grounds government authority in the consent of the governed and defends natural rights to life, liberty and property?',
         o: ['John Locke', 'Thomas Hobbes', 'Immanuel Kant', 'Jeremy Bentham'], a: 0,
-        e: "John Locke's Second Treatise of Government (1689) shaped the Declaration of Independence. In LD, Locke supports rights-based frameworks: a government that violates natural rights loses its legitimacy." },
-      { cat: 'LD Philosophy', q: 'In Lincoln-Douglas, what is the job of the value criterion?',
-        o: ['It is the most important contention in the case', 'It is the standard that measures which side better achieves the value', 'It is the specific plan the affirmative will pass', 'It is a value the negative must reject'], a: 1,
-        e: 'The value is the ideal (for example, justice), and the criterion is how the judge measures it (for example, protecting human rights). Winning the framework debate tells the judge how to weigh every argument in the round.' },
+        e: "Locke's Second Treatise (1689). A government that violates natural rights loses its legitimacy, which makes Locke a go-to for rights-based frameworks." },
+      { cat: 'LD Philosophy Frameworks', q: 'In LD, what does the value criterion actually do?',
+        o: ['It is your strongest contention', 'It is the standard the judge uses to measure who better achieves the value', 'It is the specific plan the affirmative passes', 'It is the value the negative must reject'], a: 1,
+        e: 'Value is the goal (justice). Criterion is the measuring stick (protecting rights). Win the criterion and you control how every other argument in the round gets weighed.' },
 
-      // ---- Format Rules ----
-      { cat: 'Format Rules', q: 'How long is each Final Focus speech in Public Forum?',
-        o: ['1 minute', '2 minutes', '3 minutes', '4 minutes'], a: 1,
-        e: 'Standard NSDA Public Forum times: Constructive 4, Rebuttal 4, Summary 3, Final Focus 2, each crossfire 3, and 3 minutes of prep per team.' },
-      { cat: 'Format Rules', q: 'In Public Forum, who takes part in Grand Crossfire?',
-        o: ['Only the first speakers', 'Only the second speakers', 'All four debaters', 'Only the summary speakers'], a: 2,
-        e: 'Grand Crossfire comes after the two Summary speeches, and all four debaters can ask and answer questions. The first crossfire is between the first speakers, and the second is between the second speakers.' },
-      { cat: 'Format Rules', q: 'How many speeches does the affirmative give in a Lincoln-Douglas round, not counting cross-examination?',
-        o: ['Two', 'Three', 'Four', 'Five'], a: 1,
-        e: 'The affirmative gives three: the AC (6 min), 1AR (4 min) and 2AR (3 min). The negative gives two longer ones: the NC (7 min) and NR (6 min). The aff speaks both first and last.' },
-      { cat: 'Format Rules', q: 'In Parliamentary debate, when can you usually offer a Point of Information (POI)?',
-        o: ['Anytime during any speech', 'Only during rebuttals', 'During constructive speeches, outside the first and last minute', 'Only during cross-examination periods'], a: 2,
-        e: 'POIs are allowed in constructive speeches outside "protected time" (the first and last minute). The speaker can accept or decline. Rebuttals are protected throughout, so no POIs there.' },
-      { cat: 'Format Rules', q: 'In Public Forum, what does the team that wins the coin flip get to choose?',
-        o: ['Both their side and their speaking order', 'Either their side or their speaking order', 'Which judge hears the round', 'The resolution being debated'], a: 1,
-        e: 'The winner picks one: side (Pro/Con) or speaking order (first/second). The other team then picks the remaining choice. Many teams choose based on whether they want the last word in Final Focus.' },
+      // ---- PF/Parli Strategy & Weighing (8) ----
+      { cat: 'PF/Parli Strategy & Weighing', q: 'Comparing your impact to your opponent\'s by magnitude, probability and timeframe is called…',
+        o: ['Signposting', 'Weighing', 'Cross-applying', 'Extending'], a: 1,
+        e: "Weighing answers the judge's real question: if both teams win something, whose impact matters more? Close rounds are usually decided here." },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'Their impact affects millions but depends on a long, unlikely chain of events. Yours affects thousands and is already happening. What should you weigh on?',
+        o: ['Magnitude', 'Probability', 'Reversibility', 'Scope'], a: 1,
+        e: 'Probability. A huge impact that probably will not happen is worth less than a smaller one that is certain. Make the judge discount their link chain.' },
+      { cat: 'PF/Parli Strategy & Weighing', q: '"Our harms happen this year. Theirs might happen in a decade." Which weighing mechanism is this?',
+        o: ['Timeframe', 'Magnitude', 'Probability', 'Clarity of link'], a: 0,
+        e: "Timeframe: impacts that come sooner come first, and they can make later impacts harder to solve. Pair it with probability, since near-term harms are also easier to prove." },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'Showing that your opponent\'s argument actually helps your side instead of theirs is called a…',
+        o: ['Delink', 'Turn', 'Non-unique response', 'Extension'], a: 1,
+        e: "A turn flips their argument into offense for you. A delink only says their argument doesn't happen. Turns are stronger, because you win the argument instead of just neutralizing it." },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'In Summary, choosing your one or two strongest arguments and going all in on them is called…',
+        o: ['Collapsing', 'Spreading', 'Kicking the framework', 'Cross-applying'], a: 0,
+        e: 'Collapsing. Three minutes is not enough to extend everything well. Fewer arguments, fully extended and weighed, beat many arguments covered thinly.' },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'Which of these should you avoid in Public Forum Final Focus?',
+        o: ['Weighing your impacts against theirs', 'Extending your strongest argument', 'Bringing up brand-new arguments', 'Telling the judge why you win'], a: 2,
+        e: 'Final Focus should mirror your Summary. New arguments this late are unfair to the other team, and most judges will not evaluate them.' },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'Saying "Now to their second contention" before answering it is called…',
+        o: ['Signposting', 'Weighing', 'Turning', 'Framing'], a: 0,
+        e: "Signposting tells the judge where to write your response on their flow. If they can't find where it goes, it might as well not exist." },
+      { cat: 'PF/Parli Strategy & Weighing', q: 'In Parli, what makes the strongest Point of Information?',
+        o: ['A full argument for your own side', 'A short, pointed question that exposes a gap in their case', 'Asking them to repeat their last point', 'Restating your constructive'], a: 1,
+        e: 'Keep POIs under 15 seconds and aim at a weakness the speaker has to answer on the spot. Long POIs get cut off and annoy judges.' },
 
-      // ---- Logical Fallacies ----
+      // ---- Logical Fallacies (5) ----
       { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"You shouldn\'t listen to my opponent\'s argument about taxes. They\'re only in high school."',
         o: ['Straw man', 'Ad hominem', 'Red herring', 'Hasty generalization'], a: 1,
-        e: "An ad hominem attacks the person instead of the argument. Whether the argument is good doesn't depend on the speaker's age. Answer the reasoning, not the person." },
-      { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"We should add more bike lanes downtown." / "So you want to ban cars completely? That\'s ridiculous."',
+        e: "Ad hominem: attacking the speaker instead of the argument. The argument is just as good or bad no matter who makes it." },
+      { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"We should add more bike lanes downtown." / "So you want to ban cars completely?"',
         o: ['False dilemma', 'Slippery slope', 'Straw man', 'Appeal to emotion'], a: 2,
-        e: "A straw man twists an opponent's argument into a weaker, extreme version that's easier to attack. In a round, call it out: \"That's not our argument. We said…\"" },
+        e: 'Straw man: rewriting their argument into an extreme version that is easier to beat. In round, say it plainly: "That is not our argument. We said…"' },
       { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"If we let students retake one test, soon they\'ll retake every test, and grades will mean nothing."',
         o: ['Slippery slope', 'Circular reasoning', 'Bandwagon', 'Ad hominem'], a: 0,
-        e: 'A slippery slope claims one step will inevitably lead to an extreme outcome, without evidence for each link in the chain. Respond by asking for the warrant behind each step.' },
+        e: 'Slippery slope: one step is claimed to lead inevitably to an extreme, with no warrant for each link. Ask for the evidence behind every step.' },
       { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"Either we ban social media for all teens, or we accept that teen mental health will keep getting worse."',
         o: ['Post hoc', 'False dilemma', 'Appeal to authority', 'Straw man'], a: 1,
-        e: 'A false dilemma presents only two options when more exist, such as time limits, school education programs or platform design changes. Point out the alternatives.' },
-      { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"Crime fell the year after the new mayor took office, so the mayor\'s policies must have caused it."',
+        e: 'False dilemma: only two options are offered when more exist, such as time limits, school programs or platform design rules. Name the alternatives.' },
+      { cat: 'Logical Fallacies', q: 'Which fallacy is this?', quote: '"Crime fell the year after the new mayor took office, so the mayor\'s policies caused it."',
         o: ['Post hoc ergo propter hoc', 'Circular reasoning', 'Appeal to authority', 'Bandwagon'], a: 0,
-        e: '"After this, therefore because of this." One thing following another doesn\'t prove it caused it. Crime could have fallen for other reasons, such as national trends or the economy.' },
-
-      // ---- Speaker Strategy ----
-      { cat: 'Speaker Strategy', q: 'Comparing your impact to your opponent\'s using magnitude, probability and timeframe is called…',
-        o: ['Signposting', 'Weighing', 'Cross-applying', 'Spreading'], a: 1,
-        e: 'Weighing tells the judge why your impacts matter more, even if both sides win some arguments. Strong weighing is often what decides close rounds, especially in Summary and Final Focus.' },
-      { cat: 'Speaker Strategy', q: 'Which of these should you avoid in a Public Forum Final Focus?',
-        o: ['Weighing your impacts against theirs', 'Extending your strongest argument', 'Bringing up brand-new arguments', 'Telling the judge why you win'], a: 2,
-        e: "Final Focus should mirror your Summary: extend what you've already argued and weigh it. Judges usually ignore new arguments this late, because the other team has no chance to respond." },
-      { cat: 'Speaker Strategy', q: 'Saying "Now on to my opponent\'s second contention…" before answering it is called…',
-        o: ['Signposting', 'Weighing', 'Turning', 'Framing'], a: 0,
-        e: "Signposting tells the judge exactly where you are on the flow, so they can write your responses in the right place. Clear signposting means your arguments don't get lost." }
+        e: '"After this, therefore because of this." Timing is not causation. Crime could have fallen because of national trends or the economy.' }
     ];
 
     const quizCard = document.getElementById('quiz-card');
@@ -973,7 +973,7 @@
       const feedback = el('div', { 'aria-live': 'polite' });
       opts.forEach((op, n) => {
         optWrap.append(el('button', { class: 'opt', onclick: () => answer(n, optWrap, feedback) },
-          el('span', { class: 'letter', text: 'ABCD'[n] }), el('span', { text: op.t })));
+          el('span', { class: 'letter', text: 'ABCD'[n] }), el('span', { class: 'otext', text: op.t })));
       });
       quizCard.replaceChildren(
         el('div', { class: 'quiz-top' },
@@ -997,18 +997,18 @@
       quizCard.querySelector('.quiz-score').textContent = `Score: ${score}`;
       quizCard.querySelector('.progress span').style.width = `${((qi + 1) / order.length) * 100}%`;
       const last = qi === order.length - 1;
-      const next = el('button', { class: 'btn btn-navy', text: last ? 'See my results' : 'Next question →', onclick: () => { qi++; last ? renderResults() : renderQuestion(); } });
+      const next = el('button', { class: 'btn btn-navy', text: last ? 'See results' : 'Next question', onclick: () => { qi++; last ? renderResults() : renderQuestion(); } });
       feedback.replaceChildren(
         el('div', { class: 'explain ' + (right ? 'ok' : 'bad') },
-          el('strong', { text: right ? 'Correct!' : `Not quite. The answer is: ${q.o[q.a]}` }), q.e),
+          el('strong', { text: right ? 'Correct' : `Answer: ${q.o[q.a]}` }), q.e),
         el('div', { class: 'quiz-next' }, next));
       next.focus({ preventScroll: true });
       feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function renderResults() {
       const pct = Math.round((score / Q.length) * 100);
-      const verdict = pct >= 90 ? 'Tournament ready. Outstanding work!' : pct >= 75 ? 'Strong foundation. Review the few you missed.'
-        : pct >= 50 ? 'Good start. Keep practicing and try again.' : 'Every great debater starts here. Review and retake!';
+      const verdict = pct >= 90 ? 'Tournament ready.' : pct >= 75 ? 'Solid. Review what you missed before your next round.'
+        : pct >= 50 ? 'Getting there. Go through the misses below and retake it.' : 'Start with the explanations below, then retake it.';
       const cats = [...new Set(Q.map(q => q.cat))];
       const breakdown = el('div', { class: 'breakdown' }, cats.map(c => {
         const inCat = answers.filter(a => Q[a.i].cat === c), got = inCat.filter(a => a.right).length;
