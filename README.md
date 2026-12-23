@@ -1,29 +1,77 @@
 # Blue Ivy Speech & Debate website
 
-Static site served by GitHub Pages. No build step.
+Static site served by GitHub Pages at https://blueivysd.github.io/ (no build step).
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole site (HTML, CSS and JS in one file) |
-| `robots.txt` | Tells search engines they may crawl everything and where the sitemap is |
-| `sitemap.xml` | List of pages for Google |
+| `index.html` | Homepage |
+| `toolkit.html` | Student Toolkit (case builder, flow, timer, quiz) |
+| `robots.txt`, `sitemap.xml` | Help Google find the pages |
 | `404.html` | "Page not found" page |
-| `favicon.ico`, `images/` | Icons, logo, social preview image, compressed team photos |
+| `images/` | Logo, icons, team photos, gallery |
 
-## Domain
-All SEO URLs point to `https://blueivysd.github.io/`. When you buy blueivysd.com,
-find-and-replace `https://blueivysd.github.io/` with `https://blueivysd.com/` in
-`index.html`, `robots.txt` and `sitemap.xml`.
+---
 
-## Contact form
-Submissions go to blueivy.sd@gmail.com through FormSubmit (formsubmit.co).
-The first submission sends an activation email to that inbox: click **Activate Form** once.
+## Adding to the gallery (no code editing)
 
-## Updating
-- Change `<lastmod>` in `sitemap.xml` whenever you make a big content update.
-- Suit count: replace the "Free" stat in the Impact section with a real number when you have one.
+The gallery builds itself from folders. **Each folder inside `images/gallery/` is one year.**
 
-## Adding photos
-Search `index.html` for `IMAGE SLOTS`. Each empty block has a commented-out `<img>` line.
-Upload the photo to `images/gallery/` or `images/programs/`, remove the `<!--` and `-->`
-around that line, and change the filename and alt text.
+```
+images/gallery/
+  2026/
+    07-27-hogd.jpg      <- photos: just upload them
+    videos.txt          <- YouTube / Instagram links
+    captions.txt        <- optional captions for photos
+  2027/
+    ...
+```
+
+Newest year shows first. A year filter (All / 2027 / 2026 ...) appears once there are 2+ years.
+
+### Add photos
+1. Open `images/gallery/` in the repo, then the year folder (e.g. `2026`).
+2. **Add file -> Upload files**, drag photos in, **Commit changes**.
+3. Done. They appear on the site in 1-3 minutes.
+
+Tips: use names without spaces (`suit-drive-1.jpg`), and shrink large photos to under ~1 MB
+(squoosh.app works well).
+
+### Start a new year
+On your computer, make a folder named for the year (e.g. `2027`) with photos inside.
+Open `images/gallery/` in the repo, **Add file -> Upload files**, and drag the whole folder in.
+
+### Add a video
+Open the year's `videos.txt`, click the pencil, add one line, commit:
+
+```
+https://www.youtube.com/watch?v=VIDEO_ID | Title | Credit
+```
+
+Credit is optional. YouTube covers load automatically.
+For an **Instagram** post, upload a cover photo to the same folder and add its name at the end:
+
+```
+https://www.instagram.com/reel/ABC123/ | Suit drive recap | Filmed by Lori Li | suit-drive-cover.jpg
+```
+
+(The cover photo is used only for that video and won't also show up as a separate photo.)
+
+### Add a caption to a photo (optional)
+Open the year's `captions.txt` (create it with **Add file -> Create new file** if missing) and add:
+
+```
+file-name.jpg | Caption | Credit
+```
+
+Photos without a caption still show; they just have no text on them.
+
+### Remove something
+Delete the photo file, or delete its line in `videos.txt`.
+
+---
+
+## Other notes
+- Changing the domain later: find-and-replace `https://blueivysd.github.io/` with the new address
+  in `index.html`, `toolkit.html`, `robots.txt` and `sitemap.xml`.
+- Contact form: submissions go to blueivy.sd@gmail.com via FormSubmit.
+- Update `<lastmod>` in `sitemap.xml` after big content changes.
