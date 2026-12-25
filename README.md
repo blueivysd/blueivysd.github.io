@@ -12,63 +12,27 @@ Static site served by GitHub Pages at https://blueivysd.github.io/ (no build ste
 
 ---
 
-## Adding to the gallery (no code editing)
+## Adding to the gallery
 
-The gallery builds itself from folders. **Each folder inside `images/gallery/` is one year.**
+All photos live in **`images/gallery/`** (no subfolders). The gallery on the homepage has one
+sideways-scrolling row per year (2026 back to 2022), written directly in `index.html`.
 
-```
-images/gallery/
-  2026/
-    07-27-hogd.jpg      <- photos: just upload them
-    videos.txt          <- YouTube / Instagram links
-    captions.txt        <- optional captions for photos
-  2027/
-    ...
-```
+### Add a photo
+1. Upload the photo to `images/gallery/` (**Add file -> Upload files -> Commit**).
+2. Open `index.html`, click the pencil, and search for the year (e.g. `===== 2025`).
+3. Replace one `<figure class="g-item g-empty">...</figure>` placeholder with:
+   ```html
+   <figure class="g-item"><img src="images/gallery/your-photo.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure>
+   ```
+4. File names must match exactly. A space is written as `%20`
+   (`07-27 HOGD.jpg` becomes `images/gallery/07-27%20HOGD.jpg`). Names without spaces are easiest.
 
-Newest year shows first. A year filter (All / 2027 / 2026 ...) appears once there are 2+ years.
+### Add a YouTube video
+Copy one of the video blocks in the 2026 row (`<a class="g-item" ...>...</a>`), paste it into
+the right year, and change the video ID in both places plus the title and credit.
 
-### Add photos
-1. Open `images/gallery/` in the repo, then the year folder (e.g. `2026`).
-2. **Add file -> Upload files**, drag photos in, **Commit changes**.
-3. Done. They appear on the site in 1-3 minutes.
-
-Tips: use names without spaces (`suit-drive-1.jpg`), and shrink large photos to under ~1 MB
-(squoosh.app works well).
-
-### Start a new year
-On your computer, make a folder named for the year (e.g. `2027`) with photos inside.
-Open `images/gallery/` in the repo, **Add file -> Upload files**, and drag the whole folder in.
-
-### Add a video
-Open the year's `videos.txt`, click the pencil, add one line, commit:
-
-```
-https://www.youtube.com/watch?v=VIDEO_ID | Title | Credit
-```
-
-Credit is optional. YouTube covers load automatically.
-For an **Instagram** post, upload a cover photo to the same folder and add its name at the end:
-
-```
-https://www.instagram.com/reel/ABC123/ | Suit drive recap | Filmed by Lori Li | suit-drive-cover.jpg
-```
-
-(The cover photo is used only for that video and won't also show up as a separate photo.)
-
-### Add a caption to a photo (optional)
-Open the year's `captions.txt` (create it with **Add file -> Create new file** if missing) and add:
-
-```
-file-name.jpg | Caption | Credit
-```
-
-Photos without a caption still show; they just have no text on them.
-
-### Remove something
-Delete the photo file, or delete its line in `videos.txt`.
-
----
+### More slots
+Copy a placeholder `<figure>` and paste it next to the others. Delete placeholders you don't need.
 
 ## Other notes
 - Changing the domain later: find-and-replace `https://blueivysd.github.io/` with the new address

@@ -404,34 +404,6 @@
       .nav-links .btn { width: 100%; }
     }
 
-    /* ---------- Gallery by year (built from images/gallery/YEAR/) ---------- */
-    .year-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.2rem; }
-    .year-filter button { border: 1px solid var(--line, rgba(130,160,177,.35)); background: var(--white); color: var(--navy); font: 600 .82rem var(--sans); padding: .5rem 1.05rem; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-    .year-filter button:hover { border-color: var(--navy); }
-    .year-filter button[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .year-block { margin-top: 2.6rem; }
-    .year-block[hidden] { display: none; }
-    .year-head { display: flex; align-items: baseline; gap: .9rem; margin-bottom: 1.1rem; }
-    .year-head h3 { font: 700 1.6rem/1 var(--serif); color: var(--navy); letter-spacing: -.02em; }
-    .year-head span { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
-    .year-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(130,160,177,.5), transparent); align-self: center; }
-    .year-block .gallery-grid { margin-top: 0; }
-    button.slot { border: 0; padding: 0; cursor: zoom-in; width: 100%; font: inherit; text-align: left; }
-    button.slot img { transition: transform .4s ease; }
-    button.slot:hover img { transform: scale(1.04); }
-    .gallery-status { margin-top: 2rem; color: var(--text-mid); font-size: .95rem; }
-    .gallery-status a { color: var(--navy); font-weight: 600; }
-    .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(12,24,48,.92); display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 24px 12px; }
-    .lightbox[hidden] { display: none; }
-    .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .8rem; min-width: 0; }
-    .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-    .lightbox figcaption { color: var(--ice); font-size: .95rem; text-align: center; }
-    .lightbox figcaption small { display: block; opacity: .75; font-size: .82rem; margin-top: .15rem; }
-    .lb-btn { background: rgba(255,255,255,.1); border: 1px solid rgba(209,242,255,.3); color: var(--ice); width: 46px; height: 46px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; justify-self: center; }
-    .lb-btn:hover { background: rgba(255,255,255,.2); }
-    .lb-btn[disabled] { opacity: .25; cursor: default; }
-    .lb-close { position: absolute; top: 18px; right: 18px; }
-    @media (max-width: 560px) { .lightbox { grid-template-columns: 44px 1fr 44px; padding: 12px 4px; } .lb-btn { width: 38px; height: 38px; font-size: 1.3rem; } }
 
     /* ---------- Resolved section (square corners, flat navy) ---------- */
     .resolved { background: #1C3566; color: var(--ice); padding: 0; }
@@ -480,6 +452,27 @@
     .resolved h2 .res { font-weight: 400; }
     .resolved p { font-weight: 400; }
     .rbtn { font-weight: 500; letter-spacing: .01em; }
+
+    /* ---------- Gallery: one scrolling row per year ---------- */
+    .g-year { margin-top: 2.6rem; }
+    .g-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .7rem; border-bottom: 1px solid rgba(130,160,177,.35); margin-bottom: 1rem; }
+    .g-head h3 { font: 400 1.7rem/1 var(--serif); color: var(--navy); letter-spacing: -.02em; }
+    .g-arrows { display: flex; gap: .4rem; }
+    .g-arrows button { width: 40px; height: 40px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; border-radius: 0; }
+    .g-arrows button:hover:not(:disabled) { background: var(--navy); color: var(--white); }
+    .g-arrows button:disabled { opacity: .3; cursor: default; }
+    .g-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 10px; scrollbar-width: thin; }
+    .g-track:focus-visible { outline: 3px solid var(--ice-soft); outline-offset: 4px; }
+    .g-item { position: relative; flex: 0 0 340px; aspect-ratio: 16 / 10; margin: 0; overflow: hidden; scroll-snap-align: start; background: #DCE5EF; text-decoration: none; color: inherit; display: block; }
+    .g-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .g-item .play { position: absolute; left: 12px; top: 12px; z-index: 2; width: 40px; height: 40px; background: rgba(21,40,74,.85); }
+    .g-item .play::before { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+    a.g-item:hover .play { background: var(--navy); }
+    .g-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 2rem 12px 10px; color: #fff; font-size: .92rem; font-weight: 500; line-height: 1.3; background: linear-gradient(transparent, rgba(12,24,48,.88) 65%); }
+    .g-cap small { display: block; font-size: .78rem; font-weight: 400; opacity: .85; margin-top: .15rem; }
+    .g-empty { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #EEF3F8 0 12px, #E6EDF5 12px 24px); border: 1px dashed rgba(78,107,138,.45); }
+    .g-empty span { color: var(--slate); font-size: .9rem; }
+    @media (max-width: 560px) { .g-item { flex-basis: 82%; } }
   </style>
 </head>
 <body>
@@ -542,7 +535,7 @@
           </div>
         </div>
         <figure>
-<img src="images/gallery/07-27-HOGD.jpg" alt="Lori, Felix, and Hillary Li holding up donated suits and ties under a House of Good Deeds sign" width="1344" height="756" loading="lazy">
+<img src="images/gallery/07-27%20HOGD.jpg" alt="Lori, Felix, and Hillary Li holding up donated suits and ties under a House of Good Deeds sign" width="1344" height="756" loading="lazy">
           <figcaption>Collecting donated suits with the House of Good Deeds.</figcaption>
         </figure>
       </div>
@@ -670,33 +663,153 @@
         <p class="eyebrow">Archives</p>
         <h2 class="section-title">Gallery</h2>
         <div class="rule"></div>
-        <p class="section-intro">Moments from our camps, workshops, lectures and suit drives.</p>
+        <p class="section-intro">Camps, workshops, lectures and suit drives, by year. Scroll sideways through each year.</p>
 
-        <!-- ============================================================
-             This gallery builds itself from your repo. You never edit it here.
-             Photos:  upload to images/gallery/YEAR/  (e.g. images/gallery/2027/)
-             Videos:  add a line to images/gallery/YEAR/videos.txt
-             Captions (optional): images/gallery/YEAR/captions.txt
-             Full instructions: README.md
-             ============================================================ -->
-        <div class="year-filter" id="year-filter" role="group" aria-label="Filter gallery by year" hidden></div>
-        <div id="gallery-root" aria-live="polite">
-          <p class="gallery-status">Loading gallery&hellip;</p>
+        <!-- ================================================================
+             HOW TO ADD A PHOTO
+             1. Upload the photo into images/gallery/ on GitHub.
+             2. Find the year below and replace one "Photo coming soon" <figure>
+                with the line shown in the comment just above it.
+             3. Change YOUR-PHOTO.jpg to the exact file name. A space in the
+                name is written as %20 (07-27 HOGD.jpg -> 07-27%20HOGD.jpg).
+             HOW TO ADD A YOUTUBE VIDEO: copy one of the 2026 video blocks,
+             paste it into the right year, and change the ID in both places.
+             ================================================================ -->
+        <!-- ===================== 2026 ===================== -->
+        <div class="g-year" data-year="2026">
+          <div class="g-head">
+            <h3>2026</h3>
+            <div class="g-arrows">
+              <button type="button" class="g-prev" aria-label="Scroll 2026 photos left">&#8249;</button>
+              <button type="button" class="g-next" aria-label="Scroll 2026 photos right">&#8250;</button>
+            </div>
+          </div>
+          <div class="g-track" tabindex="0" aria-label="2026 photos and videos">
+            <a class="g-item" href="https://www.youtube.com/watch?v=-COMb-kwidk" target="_blank" rel="noopener" aria-label="Watch Intro to Debate on YouTube">
+              <img src="https://img.youtube.com/vi/-COMb-kwidk/hqdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+              <span class="g-cap">Intro to Debate<small>Taught by Lori Li and Yifan Gao</small></span>
+            </a>
+            <a class="g-item" href="https://www.youtube.com/watch?v=Ip3vgyLVtLM" target="_blank" rel="noopener" aria-label="Watch Intro to Lincoln-Douglas on YouTube">
+              <img src="https://img.youtube.com/vi/Ip3vgyLVtLM/hqdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+              <span class="g-cap">Intro to Lincoln-Douglas<small>Taught by Lori Li, Yifan Gao, and Katherine Sheng</small></span>
+            </a>
+            <a class="g-item" href="https://www.youtube.com/watch?v=hRSdx9b4EwY" target="_blank" rel="noopener" aria-label="Watch Intro to Public Forum on YouTube">
+              <img src="https://img.youtube.com/vi/hRSdx9b4EwY/hqdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+              <span class="g-cap">Intro to Public Forum<small>Taught by Lori Li and Katherine Sheng</small></span>
+            </a>
+            <a class="g-item" href="https://www.youtube.com/watch?v=klDD11_sdiM" target="_blank" rel="noopener" aria-label="Watch Advanced Lincoln-Douglas on YouTube">
+              <img src="https://img.youtube.com/vi/klDD11_sdiM/hqdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+              <span class="g-cap">Advanced Lincoln-Douglas<small>Taught by Lori Li</small></span>
+            </a>
+            <a class="g-item" href="https://www.youtube.com/watch?v=ABKKWfsOsyI" target="_blank" rel="noopener" aria-label="Watch Advanced Public Forum on YouTube">
+              <img src="https://img.youtube.com/vi/ABKKWfsOsyI/hqdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+              <span class="g-cap">Advanced Public Forum<small>Taught by Lori Li, Katherine Sheng, and Yifan Gao</small></span>
+            </a>
+            <figure class="g-item">
+              <img src="images/gallery/07-27%20HOGD.jpg" alt="Lori, Felix and Hillary Li with donated suits under a House of Good Deeds sign" loading="lazy">
+              <figcaption class="g-cap">Collecting suits<small>Lori Li, Felix Li, Hillary Li</small></figcaption>
+            </figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+          </div>
         </div>
-        <noscript><p class="gallery-status">Turn on JavaScript to see the gallery, or visit our <a href="https://www.youtube.com/@blueivysd">YouTube</a> and <a href="https://instagram.com/blueivysd">Instagram</a>.</p></noscript>
+        <!-- ===================== 2025 ===================== -->
+        <div class="g-year" data-year="2025">
+          <div class="g-head">
+            <h3>2025</h3>
+            <div class="g-arrows">
+              <button type="button" class="g-prev" aria-label="Scroll 2025 photos left">&#8249;</button>
+              <button type="button" class="g-next" aria-label="Scroll 2025 photos right">&#8250;</button>
+            </div>
+          </div>
+          <div class="g-track" tabindex="0" aria-label="2025 photos and videos">
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+          </div>
+        </div>
+        <!-- ===================== 2024 ===================== -->
+        <div class="g-year" data-year="2024">
+          <div class="g-head">
+            <h3>2024</h3>
+            <div class="g-arrows">
+              <button type="button" class="g-prev" aria-label="Scroll 2024 photos left">&#8249;</button>
+              <button type="button" class="g-next" aria-label="Scroll 2024 photos right">&#8250;</button>
+            </div>
+          </div>
+          <div class="g-track" tabindex="0" aria-label="2024 photos and videos">
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+          </div>
+        </div>
+        <!-- ===================== 2023 ===================== -->
+        <div class="g-year" data-year="2023">
+          <div class="g-head">
+            <h3>2023</h3>
+            <div class="g-arrows">
+              <button type="button" class="g-prev" aria-label="Scroll 2023 photos left">&#8249;</button>
+              <button type="button" class="g-next" aria-label="Scroll 2023 photos right">&#8250;</button>
+            </div>
+          </div>
+          <div class="g-track" tabindex="0" aria-label="2023 photos and videos">
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+          </div>
+        </div>
+        <!-- ===================== 2022 ===================== -->
+        <div class="g-year" data-year="2022">
+          <div class="g-head">
+            <h3>2022</h3>
+            <div class="g-arrows">
+              <button type="button" class="g-prev" aria-label="Scroll 2022 photos left">&#8249;</button>
+              <button type="button" class="g-next" aria-label="Scroll 2022 photos right">&#8250;</button>
+            </div>
+          </div>
+          <div class="g-track" tabindex="0" aria-label="2022 photos and videos">
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
+                 <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
+            <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Photo viewer -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-      <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
-      <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">&lsaquo;</button>
-      <figure>
-        <img id="lb-img" alt="">
-        <figcaption id="lb-cap"></figcaption>
-      </figure>
-      <button class="lb-btn lb-next" id="lb-next" aria-label="Next photo">&rsaquo;</button>
-    </div>
+
 
     <!-- ===== TEAM ===== -->
     <section class="team" id="team">
@@ -924,166 +1037,21 @@
     });
   </script>
   <script>
-  /* =================================================================
-     GALLERY: builds itself from the folders in images/gallery/
-       images/gallery/2026/photo.jpg      -> photo in the 2026 section
-       images/gallery/2026/videos.txt     -> YouTube / Instagram links
-       images/gallery/2026/captions.txt   -> optional photo captions
-     Newest year first. Nothing here needs editing when you add photos.
-     ================================================================= */
-  (() => {
-    const REPO = 'blueivysd/blueivysd.github.io';
-    const BRANCH = 'main';
-    const ROOT = 'images/gallery/';
-    const IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
-    const root = document.getElementById('gallery-root');
-    const filterBar = document.getElementById('year-filter');
-
-    const enc = path => path.split('/').map(encodeURIComponent).join('/');
-    const el = (tag, attrs = {}, ...kids) => {
-      const n = document.createElement(tag);
-      for (const [k, v] of Object.entries(attrs)) {
-        if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
-        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
-      }
-      kids.flat().forEach(c => c != null && n.append(c));
-      return n;
-    };
-    // "07-27-hogd.jpg" -> "07 27 hogd" (used only as a fallback description)
-    const nameToText = f => f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-    // Parse "a | b | c" lines, skipping blanks and # comments
-    const parseLines = txt => txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('#'))
-      .map(l => l.split('|').map(x => x.trim()));
-    const youtubeId = url => {
-      const m = url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
-      return m ? m[1] : null;
-    };
-
-    async function getTree() {
-      const KEY = 'bisd-gallery-tree';
-      try {
-        const c = JSON.parse(sessionStorage.getItem(KEY));
-        if (c && Date.now() - c.t < 10 * 60 * 1000) return c.files;
-      } catch (e) {}
-      const res = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!res.ok) throw new Error('GitHub ' + res.status);
-      const files = (await res.json()).tree.filter(t => t.type === 'blob' && t.path.startsWith(ROOT)).map(t => t.path);
-      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), files })); } catch (e) {}
-      return files;
-    }
-    async function readText(path) {
-      try { const r = await fetch(enc(path), { cache: 'no-cache' }); return r.ok ? await r.text() : ''; } catch (e) { return ''; }
-    }
-
-    async function build() {
-      const files = await getTree();
-      // group by year folder: images/gallery/<year>/<file>
-      const years = {};
-      for (const path of files) {
-        const parts = path.slice(ROOT.length).split('/');
-        if (parts.length !== 2) continue;            // only files directly inside a year folder
-        const [year, file] = parts;
-        (years[year] = years[year] || []).push(file);
-      }
-      const order = Object.keys(years).sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0) || b.localeCompare(a));
-      const blocks = [];
-      for (const year of order) {
-        const list = years[year];
-        const dir = ROOT + year + '/';
-        const [vidTxt, capTxt] = await Promise.all([
-          list.includes('videos.txt') ? readText(dir + 'videos.txt') : '',
-          list.includes('captions.txt') ? readText(dir + 'captions.txt') : ''
-        ]);
-        const captions = {};
-        parseLines(capTxt).forEach(([f, cap = '', credit = '']) => { captions[f.toLowerCase()] = { cap, credit }; });
-
-        const items = [], covers = new Set();
-        parseLines(vidTxt).forEach(([url, title = '', credit = '', cover = '']) => {
-          const yt = youtubeId(url);
-          if (yt) items.push({ kind: 'video', url, title, credit, img: `https://img.youtube.com/vi/${yt}/maxresdefault.jpg`, site: 'YouTube' });
-          else if (/instagram\.com/.test(url)) {
-            if (cover) covers.add(cover.toLowerCase());
-            items.push({ kind: 'video', url, title, credit, img: cover ? enc(dir + cover) : '', site: 'Instagram' });
-          }
-        });
-        list.filter(f => IMG.test(f) && !covers.has(f.toLowerCase())).sort().forEach(f => {
-          const c = captions[f.toLowerCase()] || {};
-          items.push({ kind: 'photo', src: enc(dir + f), title: c.cap || '', credit: c.credit || '', alt: c.cap || nameToText(f) });
-        });
-        if (items.length) blocks.push({ year, items });
-      }
-      return blocks;
-    }
-
-    function caption(title, credit) {
-      if (!title && !credit) return null;
-      return el('span', { class: 'caption' }, title || '', credit ? el('span', { class: 'sub', text: credit }) : null);
-    }
-
-    let photos = [], lbIndex = 0;
-    function render(blocks) {
-      root.replaceChildren();
-      photos = [];
-      if (!blocks.length) { root.append(el('p', { class: 'gallery-status', text: 'Photos coming soon.' })); return; }
-      blocks.forEach(({ year, items }) => {
-        const grid = el('div', { class: 'gallery-grid' });
-        items.forEach(it => {
-          if (it.kind === 'video') {
-            const img = it.img ? el('img', { src: it.img, alt: '', loading: 'lazy' }) : null;
-            if (img && it.site === 'YouTube') img.addEventListener('error', () => { if (!img.dataset.f) { img.dataset.f = 1; img.src = img.src.replace('maxresdefault', 'hqdefault'); } });
-            grid.append(el('a', { class: 'slot', href: it.url, target: '_blank', rel: 'noopener', 'data-label': it.title || 'Watch', 'aria-label': `Watch ${it.title || 'video'} on ${it.site}` },
-              img, el('span', { class: 'play', 'aria-hidden': 'true' }), caption(it.title, it.credit)));
-          } else {
-            const idx = photos.push({ ...it, year }) - 1;
-            grid.append(el('button', { class: 'slot', type: 'button', 'aria-label': `View photo: ${it.alt}`, onclick: () => openLb(idx) },
-              el('img', { src: it.src, alt: it.alt, loading: 'lazy' }), caption(it.title, it.credit)));
-          }
-        });
-        root.append(el('div', { class: 'year-block', 'data-year': year },
-          el('div', { class: 'year-head' }, el('h3', { text: year }), el('span', { text: `${items.length} ${items.length === 1 ? 'item' : 'items'}` })),
-          grid));
-      });
-      // year filter (only worth showing with 2+ years)
-      if (blocks.length > 1) {
-        const btns = ['All', ...blocks.map(b => b.year)].map(y => el('button', { type: 'button', 'aria-pressed': y === 'All' ? 'true' : 'false', text: y, onclick: () => {
-          filterBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === y));
-          root.querySelectorAll('.year-block').forEach(bl => { bl.hidden = y !== 'All' && bl.dataset.year !== y; });
-        } }));
-        filterBar.replaceChildren(...btns); filterBar.hidden = false;
-      }
-    }
-
-    // ---------- photo viewer ----------
-    const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
-    const prevBtn = document.getElementById('lb-prev'), nextBtn = document.getElementById('lb-next');
-    let lastFocus;
-    function showLb() {
-      const p = photos[lbIndex];
-      lbImg.src = p.src; lbImg.alt = p.alt;
-      lbCap.replaceChildren(p.title || '', p.credit ? el('small', { text: p.credit }) : '', el('small', { text: p.year }));
-      prevBtn.disabled = lbIndex === 0; nextBtn.disabled = lbIndex === photos.length - 1;
-    }
-    function openLb(i) { lastFocus = document.activeElement; lbIndex = i; showLb(); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
-    function closeLb() { lb.hidden = true; lbImg.src = ''; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
-    document.getElementById('lb-close').addEventListener('click', closeLb);
-    prevBtn.addEventListener('click', () => { if (lbIndex > 0) { lbIndex--; showLb(); } });
-    nextBtn.addEventListener('click', () => { if (lbIndex < photos.length - 1) { lbIndex++; showLb(); } });
-    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-    document.addEventListener('keydown', e => {
-      if (lb.hidden) return;
-      if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowLeft') prevBtn.click();
-      if (e.key === 'ArrowRight') nextBtn.click();
+    // Gallery carousels: arrow buttons scroll each year's row
+    document.querySelectorAll('.g-year').forEach(year => {
+      const track = year.querySelector('.g-track');
+      const prev = year.querySelector('.g-prev'), next = year.querySelector('.g-next');
+      const step = () => Math.max(track.clientWidth * 0.8, 260);
+      const update = () => {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     });
-
-    build().then(render).catch(() => {
-      root.replaceChildren(el('p', { class: 'gallery-status' },
-        'The gallery could not load right now. Watch our recordings on ',
-        el('a', { href: 'https://www.youtube.com/@blueivysd', target: '_blank', rel: 'noopener', text: 'YouTube' }),
-        ' or see photos on ',
-        el('a', { href: 'https://instagram.com/blueivysd', target: '_blank', rel: 'noopener', text: 'Instagram' }), '.'));
-    });
-  })();
   </script>
 </body>
 </html>
