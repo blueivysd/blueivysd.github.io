@@ -684,7 +684,7 @@
               <button type="button" class="g-next" aria-label="Scroll 2026 photos right">&#8250;</button>
             </div>
           </div>
-          <div class="g-track" tabindex="0" aria-label="2026 photos and videos">
+          <div class="g-track" role="region" tabindex="0" aria-label="2026 photos and videos">
             <a class="g-item" href="https://www.youtube.com/watch?v=-COMb-kwidk" target="_blank" rel="noopener" aria-label="Watch Intro to Debate on YouTube">
               <img src="https://img.youtube.com/vi/-COMb-kwidk/hqdefault.jpg" alt="" loading="lazy">
               <span class="play" aria-hidden="true"></span>
@@ -731,7 +731,7 @@
               <button type="button" class="g-next" aria-label="Scroll 2025 photos right">&#8250;</button>
             </div>
           </div>
-          <div class="g-track" tabindex="0" aria-label="2025 photos and videos">
+          <div class="g-track" role="region" tabindex="0" aria-label="2025 photos and videos">
             <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
                  <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
             <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
@@ -752,7 +752,7 @@
               <button type="button" class="g-next" aria-label="Scroll 2024 photos right">&#8250;</button>
             </div>
           </div>
-          <div class="g-track" tabindex="0" aria-label="2024 photos and videos">
+          <div class="g-track" role="region" tabindex="0" aria-label="2024 photos and videos">
             <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
                  <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
             <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
@@ -773,7 +773,7 @@
               <button type="button" class="g-next" aria-label="Scroll 2023 photos right">&#8250;</button>
             </div>
           </div>
-          <div class="g-track" tabindex="0" aria-label="2023 photos and videos">
+          <div class="g-track" role="region" tabindex="0" aria-label="2023 photos and videos">
             <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
                  <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
             <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
@@ -794,7 +794,7 @@
               <button type="button" class="g-next" aria-label="Scroll 2022 photos right">&#8250;</button>
             </div>
           </div>
-          <div class="g-track" tabindex="0" aria-label="2022 photos and videos">
+          <div class="g-track" role="region" tabindex="0" aria-label="2022 photos and videos">
             <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this whole <figure> with:
                  <figure class="g-item"><img src="images/gallery/YOUR-PHOTO.jpg" alt="Describe the photo" loading="lazy"><figcaption class="g-cap">Caption<small>Credit</small></figcaption></figure> -->
             <figure class="g-item g-empty"><span>Photo coming soon</span></figure>
@@ -962,6 +962,16 @@
       toggle.setAttribute('aria-expanded', 'false');
     }));
 
+    // Close the phone menu with Escape and return focus to the menu button
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.focus();
+      }
+    });
+
     // CTA buttons pre-tick the matching interest in the form
     document.querySelectorAll('[data-interest]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1003,9 +1013,30 @@
     // Contact form: send in the background, show a real success/error message
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
+
+    // Rate limit: 1 message per minute, 3 per visit (kept in this browser tab)
+    const SEND_KEY = 'bisd-form-sends', COOLDOWN_MS = 60 * 1000, MAX_PER_VISIT = 3;
+    let memSends = [];
+    const getSends = () => { try { return JSON.parse(sessionStorage.getItem(SEND_KEY)) || []; } catch (e) { return memSends; } };
+    const addSend = () => { const list = getSends().concat(Date.now()); memSends = list; try { sessionStorage.setItem(SEND_KEY, JSON.stringify(list)); } catch (e) {} };
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       status.className = 'form-status';
+      // Bots fill the hidden field; people never see it
+      if (form.querySelector('[name="_honey"]').value) return;
+      const sends = getSends();
+      if (sends.length >= MAX_PER_VISIT) {
+        status.innerHTML = 'You have sent 3 messages from this page. To send more, email us at <a href="mailto:blueivy.sd@gmail.com">blueivy.sd@gmail.com</a>.';
+        status.classList.add('err');
+        return;
+      }
+      const wait = sends.length ? COOLDOWN_MS - (Date.now() - sends[sends.length - 1]) : 0;
+      if (wait > 0) {
+        status.textContent = `Your last message was sent. You can send another in ${Math.ceil(wait / 1000)} seconds.`;
+        status.classList.add('err');
+        return;
+      }
       if (!form.checkValidity()) {
         status.textContent = 'Please fill in your name, email, who you are and a message.';
         status.classList.add('err');
@@ -1025,6 +1056,7 @@
           method: 'POST', body: data, headers: { 'Accept': 'application/json' }
         });
         if (!res.ok) throw new Error();
+        addSend();
         form.reset();
         status.textContent = 'Thank you! Your message was sent. We’ll be in touch soon.';
         status.classList.add('ok');

@@ -325,6 +325,11 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+
+    /* ---------- Accessibility: readable contrast for small helper text ---------- */
+    .save-note { color: #56698A; }
+    .field .hint { color: #56698A; }
+    .cwi .tag-w { color: #44628A; }
   </style>
 </head>
 <body>
@@ -774,7 +779,18 @@
     function closeModal() { modal.hidden = true; lastFocus && lastFocus.focus(); }
     document.getElementById('export-close').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      // Keep Tab focus inside the open window
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('button, [href], textarea, input, select, [tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    });
     document.getElementById('download-btn').addEventListener('click', () => {
       const blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
       const a = el('a', { href: URL.createObjectURL(blob), download: `blue-ivy-${state.format.toLowerCase()}-notes.txt` });
@@ -1057,6 +1073,16 @@
     toggle.addEventListener('click', () => {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    // Close the phone menu with Escape and return focus to the menu button
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.focus();
+      }
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
