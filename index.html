@@ -459,6 +459,8 @@
     .g-head h3 { font: 400 1.7rem/1 var(--serif); color: var(--navy); letter-spacing: -.02em; }
     .g-note { margin: -.3rem 0 1.1rem; max-width: 64ch; font-size: .95rem; color: var(--text-mid); }
     .g-arrows { display: flex; gap: .4rem; }
+    .g-arrows[hidden] { display: none; }
+    .g-head { min-height: 52px; }
     .g-arrows button { width: 40px; height: 40px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; border-radius: 0; }
     .g-arrows button:hover:not(:disabled) { background: var(--navy); color: var(--white); }
     .g-arrows button:disabled { opacity: .3; cursor: default; }
@@ -479,6 +481,31 @@
     .g-empty .g-media { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #EEF3F8 0 12px, #E6EDF5 12px 24px); border: 1px dashed rgba(78,107,138,.45); }
     .g-empty .g-media span { color: var(--slate); font-size: .9rem; }
     @media (max-width: 560px) { .g-item { flex-basis: 80%; } }
+
+    /* ---------- Partners ---------- */
+    .partners-sec { background: var(--white); border-top: 1px solid rgba(130,160,177,.25); }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 2.6rem; border-top: 2px solid var(--navy); }
+    .partner { padding: 1.6rem 1.6rem 1.6rem 0; }
+    .partner + .partner { padding-left: 1.6rem; border-left: 1px solid rgba(130,160,177,.35); }
+    .partner h3 { font: 600 1.3rem/1.25 var(--serif); color: var(--navy); letter-spacing: -.015em; }
+    .partner-role { font-size: .9rem; font-weight: 600; color: var(--slate); margin: .3rem 0 .7rem; }
+    .partner p:last-child { font-size: .95rem; color: var(--text-mid); }
+    @media (max-width: 820px) {
+      .partner-grid { grid-template-columns: 1fr; }
+      .partner, .partner + .partner { padding: 1.3rem 0; border-left: 0; }
+      .partner + .partner { border-top: 1px solid rgba(130,160,177,.35); }
+    }
+
+    /* ---------- Partner logos: square, white, linked ---------- */
+    .partner-logo { display: block; width: 140px; aspect-ratio: 1; background: #fff; border: 1px solid rgba(130,160,177,.35); margin-bottom: 1.1rem; }
+    .partner-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .partner-logo:hover { border-color: var(--navy); }
+    .partner h3 a { color: inherit; text-decoration: none; }
+    .partner h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 820px) {
+      .partner { display: grid; grid-template-columns: 96px 1fr; column-gap: 1.1rem; align-items: start; }
+      .partner-logo { width: 96px; grid-row: span 3; margin: 0; }
+    }
   </style>
 </head>
 <body>
@@ -656,6 +683,42 @@
       </div>
     </section>
 
+    <!-- ===== PARTNERS ===== -->
+    <section class="partners-sec" id="partners">
+      <div class="wrap">
+        <p class="eyebrow">Who we work with</p>
+        <h2 class="section-title">Our Partners</h2>
+        <div class="rule"></div>
+        <p class="section-intro">Our programs run with help from these organizations.</p>
+        <div class="partner-grid">
+          <article class="partner">
+            <a class="partner-logo" href="https://eastsidephilosophy.org/" target="_blank" rel="noopener" aria-label="Eastside Philosophy website (opens in a new tab)">
+              <img src="images/gallery/partner-eastside-philosophy.png" alt="Eastside Philosophy logo" width="600" height="600" loading="lazy">
+            </a>
+            <h3><a href="https://eastsidephilosophy.org/" target="_blank" rel="noopener">Eastside Philosophy</a></h3>
+            <p class="partner-role">Philosophy lecture series</p>
+            <p>Together we produce a free monthly lecture on the ideas debaters argue about, starting December 2026.</p>
+          </article>
+          <article class="partner">
+            <a class="partner-logo" href="https://americandebateleague.org/" target="_blank" rel="noopener" aria-label="American Debate League website (opens in a new tab)">
+              <img src="images/gallery/partner-american-debate-league.png" alt="American Debate League logo" width="600" height="600" loading="lazy">
+            </a>
+            <h3><a href="https://americandebateleague.org/" target="_blank" rel="noopener">American Debate League</a></h3>
+            <p class="partner-role">Suit distribution</p>
+            <p>Donated suits and blazers are given to students at American Debate League tournaments.</p>
+          </article>
+          <article class="partner">
+            <a class="partner-logo" href="https://www.houseofgooddeeds.org/" target="_blank" rel="noopener" aria-label="House of Good Deeds website (opens in a new tab)">
+              <img src="images/gallery/partner-house-of-good-deeds.png" alt="House of Good Deeds logo" width="600" height="600" loading="lazy">
+            </a>
+            <h3><a href="https://www.houseofgooddeeds.org/" target="_blank" rel="noopener">House of Good Deeds</a></h3>
+            <p class="partner-role">Suit collection</p>
+            <p>We collect and sort donated formal clothing with the House of Good Deeds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== GALLERY ===== -->
     <!-- ============================================================
          IMAGE SLOTS: 8 gallery blocks. To add a photo:
@@ -677,7 +740,6 @@
              2. Find the year below, copy any photo <figure> ... </figure>,
                 paste it where you want it, and change the file name, alt text
                 (what the picture shows) and the caption.
-             3. A "More photos coming" slot can be deleted once a year has photos.
              VIDEOS: copy a 2026 video block and change the ID in both places.
              ================================================================ -->
         <!-- ===================== 2026 ===================== -->
@@ -710,13 +772,18 @@
               <div class="g-media"><img src="https://img.youtube.com/vi/ABKKWfsOsyI/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
               <div class="g-cap"><strong>Advanced Public Forum</strong><span>Workshop recording. Taught by Lori Li, Katherine Sheng and Yifan Gao.</span></div>
             </a>
+                        <a class="g-item" href="https://www.youtube.com/watch?v=eDJJUBpSerQ" target="_blank" rel="noopener" aria-label="Watch Kant on Reason, Knowledge, and Morality on YouTube (opens in a new tab)">
+              <div class="g-media"><img src="https://img.youtube.com/vi/eDJJUBpSerQ/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+              <div class="g-cap"><strong>Kant on Reason, Knowledge, and Morality</strong><span>Philosophy lecture with Eastside Philosophy.</span></div>
+            </a>
+                        <a class="g-item" href="https://www.youtube.com/watch?v=yuZ21QWA_Cg" target="_blank" rel="noopener" aria-label="Watch Smaller Than Ourselves: Günther Anders and the Promethean Gap on YouTube (opens in a new tab)">
+              <div class="g-media"><img src="https://img.youtube.com/vi/yuZ21QWA_Cg/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+              <div class="g-cap"><strong>Smaller Than Ourselves: Günther Anders and the Promethean Gap</strong><span>Philosophy lecture with Eastside Philosophy.</span></div>
+            </a>
             <figure class="g-item">
               <div class="g-media"><img src="images/gallery/07-27%20HOGD.jpg" alt="Lori, Felix and Hillary Li holding up donated suits under a House of Good Deeds sign" loading="lazy"></div>
               <figcaption class="g-cap"><strong>Suit drive with the House of Good Deeds</strong><span>Lori Li, Felix Li and Hillary Li sorting donated suits and ties.</span></figcaption>
             </figure>
-            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this <figure> with a copy
-                 of any photo <figure> above and change the file name, alt text and caption. -->
-            <figure class="g-item g-empty"><div class="g-media"><span>More photos coming</span></div></figure>
           </div>
         </div>
         <!-- ===================== 2025 ===================== -->
@@ -749,9 +816,6 @@
               <div class="g-media g-fit"><img src="images/gallery/2025-may.jpg" alt="Zoom gallery of students and instructors at the May 2025 Public Forum workshop" loading="lazy"></div>
               <figcaption class="g-cap"><strong>May workshop: Public Forum</strong><span>The last of the spring series: partner roles, in-round tips and a debate on abolishing the NSA.</span></figcaption>
             </figure>
-            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this <figure> with a copy
-                 of any photo <figure> above and change the file name, alt text and caption. -->
-            <figure class="g-item g-empty"><div class="g-media"><span>More photos coming</span></div></figure>
           </div>
         </div>
         <!-- ===================== 2024 ===================== -->
@@ -777,9 +841,6 @@
               <div class="g-media g-fit"><img src="images/gallery/2024-critical-thinking-seminar.jpg" alt="Flyer for the Debate and Critical Thinking seminar, July 17, 8:30 PM Eastern" loading="lazy"></div>
               <figcaption class="g-cap"><strong>Seminar: Debate and Critical Thinking, July 17</strong><span>A free evening session for students and parents on strategy and everyday debate skills, with Q&amp;A.</span></figcaption>
             </figure>
-            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this <figure> with a copy
-                 of any photo <figure> above and change the file name, alt text and caption. -->
-            <figure class="g-item g-empty"><div class="g-media"><span>More photos coming</span></div></figure>
           </div>
         </div>
         <!-- ===================== 2023 ===================== -->
@@ -800,9 +861,6 @@
               <div class="g-media g-fit"><img src="images/gallery/2023-fall-club.jpg" alt="Flyer for the fall 2023 Speech and Debate Club: 10 sessions, Mondays 8 to 9 PM Eastern" loading="lazy"></div>
               <figcaption class="g-cap"><strong>Fall Speech and Debate Club</strong><span>Ten sessions from September 11 introducing Lincoln-Douglas, Public Forum and World Schools.</span></figcaption>
             </figure>
-            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this <figure> with a copy
-                 of any photo <figure> above and change the file name, alt text and caption. -->
-            <figure class="g-item g-empty"><div class="g-media"><span>More photos coming</span></div></figure>
           </div>
         </div>
         <!-- ===================== 2022 ===================== -->
@@ -823,9 +881,6 @@
               <div class="g-media g-fit"><img src="images/gallery/2022-public-speaking.jpg" alt="Chinese-language flyer for Public Speaking 101, 5 free classes starting November 4" loading="lazy"></div>
               <figcaption class="g-cap"><strong>Public Speaking 101, fall</strong><span>Five free classes for 5th grade and up on writing a speech and speaking with confidence.</span></figcaption>
             </figure>
-            <!-- PHOTO SLOT: upload the photo to images/gallery/, then replace this <figure> with a copy
-                 of any photo <figure> above and change the file name, alt text and caption. -->
-            <figure class="g-item g-empty"><div class="g-media"><span>More photos coming</span></div></figure>
           </div>
         </div>
       </div>
@@ -1097,6 +1152,8 @@
       const prev = year.querySelector('.g-prev'), next = year.querySelector('.g-next');
       const step = () => Math.max(track.clientWidth * 0.8, 260);
       const update = () => {
+        const scrolls = track.scrollWidth > track.clientWidth + 4;
+        year.querySelector('.g-arrows').hidden = !scrolls;   // short rows don't need arrows
         prev.disabled = track.scrollLeft < 4;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
       };
